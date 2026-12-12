@@ -1,1570 +1,1074 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>The Loop of Obsession — Portfolio</title>
-<style>
-  @page { size: 297mm 210mm; margin: 0; }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  :root{
-    --bg:#F0EEE9; --ink:#171716; --red:#8D2C27; --grey:#D8D4CC; --grey-d:#8a877f;
-  }
-  html,body{ background:#555; }
-  body{ font-family:"Helvetica Neue",Helvetica,Arial,"Noto Sans SC","Microsoft YaHei",sans-serif; color:var(--ink); }
-  .page{
-    width:297mm; height:210mm; background:var(--bg); position:relative;
-    overflow:hidden; margin:6mm auto; box-shadow:0 2px 12px rgba(0,0,0,.4);
-  }
-  @media print { body{background:#fff} .page{margin:0; box-shadow:none; page-break-after:always} }
-
-  /* ---------- shared ---------- */
-  .hairline{ position:absolute; background:var(--ink); opacity:.85; }
-  .footer{
-    position:absolute; left:14mm; right:14mm; bottom:8mm;
-    display:flex; justify-content:space-between; align-items:baseline;
-    font-size:6.6pt; letter-spacing:.14em; text-transform:uppercase; color:var(--ink);
-    border-top:.4pt solid var(--ink); padding-top:2.2mm;
-  }
-  .footer .pg{ color:var(--red); font-weight:700; }
-  .kicker{ font-size:7pt; letter-spacing:.22em; text-transform:uppercase; color:var(--red); font-weight:700; }
-  .cn{ font-size:8pt; color:var(--grey-d); letter-spacing:.05em; }
-  .caption{ font-size:6.3pt; letter-spacing:.06em; color:var(--grey-d); line-height:1.5; }
-  .bignum{ font-weight:800; color:var(--red); line-height:.8; }
-
-
-  /* ================= COVER (p0) — layout follows the final PDF ================= */
-  .p0 .blk{ font-family:"Arial Black","Arial Bold",Arial,sans-serif; font-weight:900; }
-  .p0{ background:var(--bg); color:var(--ink); font-kerning:none; }
-  .p0 .top{
-    position:absolute; left:39.7pt; right:39.4pt; top:28.5pt; height:14.3pt;
-    display:flex; justify-content:space-between; align-items:flex-start;
-    font-size:6.6pt; line-height:1.2; letter-spacing:.18em; text-transform:uppercase; color:var(--grey-d);
-    border-bottom:.7pt solid var(--grey);
-  }
-  .p0 .top b{ color:var(--ink); font-weight:700; }
-  .p0 .who{ position:absolute; left:39.7pt; top:75.15pt; }
-  .p0 .who .name{ font-size:13pt; line-height:1.2; letter-spacing:.06em; }
-  .p0 .who .name span{
-    color:var(--grey-d); font-family:Arial,Helvetica,"Microsoft YaHei",sans-serif; font-weight:400;
-    font-size:9pt; letter-spacing:.22em; margin-left:8.05pt;
-  }
-  .p0 .statement{ position:absolute; left:39.7pt; right:39.4pt; top:116.2pt; }
-  .p0 .statement .h{
-    font-size:8pt; line-height:1.2; letter-spacing:.2302em; text-transform:uppercase;
-    color:var(--red); font-weight:700; margin-bottom:9.5pt; position:relative; top:-3pt;
-  }
-  .p0 .statement p{ font-size:10pt; line-height:18pt; color:#353535; }
-  .p0 .statement p + p{ margin-top:11.5pt; }
-  .p0 .statement p + p + p{ margin-top:13.75pt; }
-  .p0 .statement b{ font-weight:700; }
-
-  .p0 .cols{ position:absolute; left:39.8pt; top:362.8pt; width:762.7pt; display:flex; gap:22.4pt; }
-  .p0 .col{ width:239.3pt; }
-  .p0 .col .h{
-    height:16.75pt; border-bottom:.7pt solid var(--ink); margin-bottom:10.6pt;
-    font-size:7.4pt; line-height:11.88pt; letter-spacing:.22em; text-transform:uppercase; color:var(--ink);
-  }
-  .p0 .col .h em{ color:var(--red); font-style:normal; margin-right:6.96pt; }
-  .p0 .col.works .items{ padding-top:.47pt; }
-  .p0 .col.side .items{ padding-top:1.47pt; font-kerning:normal; }
-  .p0 .col.side .item .t{ letter-spacing:.234pt; }
-  .p0 .col.side .item .d{ padding-right:.32pt; }
-  .p0 .col.side .item .d{ font-size:6.4pt; }
-  .p0 .item{
-    position:relative; height:24pt; padding-bottom:8.25pt;
-    display:flex; justify-content:space-between; align-items:flex-start;
-  }
-  .p0 .item::after{
-    content:""; position:absolute; left:0; right:0; top:14.16pt; height:.45pt; background:var(--grey);
-  }
-  .p0 .item:last-child::after{ display:none; }
-  .p0 .col.side .item{ height:18.75pt; padding-bottom:5.25pt; }
-  .p0 .col.side .item::after{ top:13.16pt; }
-  .p0 .col.side .item:nth-child(2){ height:19.5pt; }
-  .p0 .col.side .item:nth-child(2)::after{ top:13.91pt; }
-  .p0 .item .t{ font-size:7.8pt; line-height:1.2; font-weight:700; color:var(--ink); }
-  .p0 .item .d{ font-size:6.2pt; line-height:1.5; color:#8a877f; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; }
-  .p0 .col.works .item .d{ color:#85817a; letter-spacing:-.017pt; line-height:10.5pt; }
-
-  .p0 .contact-strip{
-    position:absolute; left:39.7pt; top:542.55pt;
-    font-size:6.8pt; line-height:1.2; letter-spacing:.1168em; color:var(--grey-d); text-transform:uppercase;
-  }
-  .p0 .contact-strip b{ color:var(--ink); font-weight:700; }
-  .p0 .foot{ position:absolute; left:39.7pt; right:39.4pt; top:558pt; height:17pt; border-top:.8pt solid var(--ink); }
-  .p0 .foot span{ position:absolute; top:5.6pt; font-size:6.6pt; line-height:1.2; letter-spacing:.14em; text-transform:uppercase; color:var(--ink); white-space:nowrap; }
-  .p0 .foot .l{ left:0; letter-spacing:.106em; }
-  .p0 .foot .m{ left:418.7pt; }
-  .p0 .foot .r{ right:0; color:var(--red); font-weight:700; }
-
-  /* ================= PROJECT 01 (p1–p5) — revised film case study ================= */
-  .pj1{ background:#F0EEE9; color:#171716; font-kerning:none; }
-  .pj1 .kick{ position:absolute; left:40pt; font-size:7pt; line-height:1.2; letter-spacing:.129em; text-transform:uppercase; font-weight:700; color:#a3322a; white-space:nowrap; }
-  .pj1 h2{ position:absolute; left:40pt; font-size:27pt; line-height:1.1; font-weight:700; text-transform:uppercase; }
-  .pj1 .lead{ position:absolute; left:40pt; width:762pt; font-size:9.3pt; line-height:14pt; }
-  .pj1 .cap{ position:absolute; font-size:6.7pt; line-height:1.2; letter-spacing:.03em; color:#6e6a63; white-space:nowrap; }
-  .pj1 .fig{ position:absolute; font-size:6.8pt; line-height:1.2; letter-spacing:.066em; color:#6e6a63; white-space:nowrap; }
-  .pj1 .note{ position:absolute; left:40pt; font-size:7.5pt; line-height:1.2; color:#6e6a63; }
-  .pj1 .sub{ position:absolute; font-size:9pt; line-height:1.2; font-weight:700; text-transform:uppercase; color:#a3322a; white-space:nowrap; }
-  .pj1 .body{ position:absolute; font-size:9pt; line-height:13pt; }
-  .pj1 img{ position:absolute; display:block; object-fit:cover; }
-  .pj1 .hr{ position:absolute; height:.5pt; background:#6e6a63; }
-  .pj1 .foot{ position:absolute; left:40pt; width:762pt; top:561pt; height:14pt; border-top:.5pt solid #6e6a63; }
-  .pj1 .foot span{ position:absolute; top:6.61pt; font-size:6.2pt; line-height:1.2; letter-spacing:.065em; text-transform:uppercase; white-space:nowrap; }
-  .pj1 .foot .l{ left:0; }
-  .pj1 .foot .m{ left:450pt; }
-  .pj1 .foot .r{ left:725pt; top:5.86pt; font-size:6.5pt; font-weight:700; color:#a3322a; letter-spacing:.077em; }
-
-  /* ---- p1 : title page ---- */
-  .p1 .panel{ position:absolute; left:0; top:0; width:486pt; height:595pt; background:#292E1D; }
-  .p1 .k1{ position:absolute; left:28pt; top:28.2pt; font-size:7pt; line-height:1.2; letter-spacing:.143em; text-transform:uppercase; color:#dbd8c9; white-space:nowrap; }
-  .p1 .fig{ left:28pt; top:399.4pt; color:#dbd8c9; letter-spacing:.088em; }
-  .p1 .q{ position:absolute; left:28pt; top:475.3pt; font-size:23pt; line-height:29pt; color:#f0eee9; }
-  .p1 .k2{ position:absolute; left:28pt; top:558.4pt; font-size:6.8pt; line-height:1.2; letter-spacing:.118em; text-transform:uppercase; color:#dbd8c9; white-space:nowrap; }
-  .p1 .k3{ position:absolute; left:524pt; top:41.4pt; font-size:6.8pt; line-height:1.2; letter-spacing:.147em; text-transform:uppercase; font-weight:700; color:#a3322a; white-space:nowrap; }
-  .p1 h1{ position:absolute; left:524pt; top:65.35pt; font-size:34pt; line-height:37.25pt; font-weight:700; text-transform:uppercase; }
-  .p1 .k4{ position:absolute; left:524pt; top:190.5pt; font-size:6.7pt; line-height:1.2; letter-spacing:.09em; text-transform:uppercase; white-space:nowrap; }
-  .p1 .hr{ left:524pt; width:280pt; height:.6pt; background:#807D74; }
-  .p1 .core{ position:absolute; left:524pt; top:229.3pt; font-size:7pt; line-height:1.2; letter-spacing:.171em; text-transform:uppercase; font-weight:700; color:#a3322a; }
-  .p1 .txt{ position:absolute; left:524pt; width:281pt; font-size:9.3pt; line-height:14pt; }
-  .p1 .pts{ position:absolute; left:524pt; top:389.3pt; width:280pt; }
-  .p1 .pts div{ height:15pt; display:flex; align-items:flex-start; }
-  .p1 .pts b{ width:18pt; font-size:7pt; line-height:1.35; font-weight:700; color:#a3322a; letter-spacing:.17em; }
-  .p1 .pts span{ font-size:7.3pt; line-height:1.35; }
-  .p1 .sig{ position:absolute; left:524pt; top:541.5pt; font-size:9pt; line-height:1.2; font-weight:700; letter-spacing:.078em; }
-  .p1 .sig2{ position:absolute; left:524pt; top:557.6pt; font-size:6.5pt; line-height:1.2; letter-spacing:.092em; white-space:nowrap; }
-  .p1 .sig3{ position:absolute; left:524pt; top:570.9pt; font-size:6.3pt; line-height:1.2; letter-spacing:.079em; white-space:nowrap; }
-
-  /* ---- p2 : script to sensation ---- */
-  .p2 .lead{ top:110.2pt; }
-  .p2 .sub.l{ left:40pt; top:169.7pt; }
-  .p2 .sub.r{ left:414pt; top:169.7pt; }
-  .p2 .body{ left:40pt; width:335pt; }
-  .p2 .body.r{ left:414pt; width:388pt; font-size:9.2pt; }
-  .p2 .stage{ position:absolute; left:40pt; font-size:8.5pt; line-height:1.2; font-weight:700; }
-
-  /* ---- p3 : film language ---- */
-  .p3 .kick{ top:37.2pt; letter-spacing:.157em; }
-  .p3 h2{ top:57.01pt; font-size:28pt; line-height:33pt; }
-  .p3 .lead{ top:136.3pt; font-size:9.5pt; line-height:14pt; }
-  .p3 .col{ position:absolute; top:191.7pt; width:244pt; }
-  .p3 .col img{ position:static; width:244pt; height:137.3pt; }
-  .p3 .col .fig{ position:static; display:block; margin-top:7.4pt; }
-  .p3 .col .hr{ position:static; width:244pt; margin-top:11.4pt; background:#817D76; }
-  .p3 .col .sub{ position:static; display:block; margin-top:8.6pt; font-size:8.5pt; }
-  .p3 .col .body{ position:static; margin-top:9.3pt; width:244pt; }
-  .p3 .col .tail{ position:absolute; top:305.9pt; left:0; font-size:7.5pt; line-height:1.2; color:#6e6a63; }
-  .p3 .band{ position:absolute; left:40pt; top:516pt; width:762pt; height:31pt; background:#171716; }
-  .p3 .band .b1{ position:absolute; left:13pt; top:13.3pt; font-size:6.8pt; line-height:1.2; font-weight:700; letter-spacing:.088em; text-transform:uppercase; color:#f0eee9; }
-  .p3 .band .b2{ position:absolute; left:178pt; top:13.1pt; font-size:7.2pt; line-height:1.2; color:#f0eee9; white-space:nowrap; text-transform:uppercase; }
-  .p3 .foot{ top:563pt; border-top-color:#817D76; }
-  .p3 .foot span{ top:5.61pt; font-size:6.1pt; letter-spacing:.082em; }
-  .p3 .foot .m{ left:453pt; }
-  .p3 .foot .r{ left:727pt; top:5.11pt; font-size:6.5pt; letter-spacing:.092em; }
-
-  /* ---- p4 : image studies ---- */
-  .p4 .lead{ top:112.2pt; }
-  .p4 .sub{ left:556pt; font-size:8.7pt; }
-  .p4 .body{ left:556pt; width:246pt; font-size:9.1pt; line-height:13pt; }
-  .p4 .note{ top:533.5pt; font-size:8pt; }
-
-  /* ---- p5 : outcome & reflection (dark) ---- */
-  .p5{ background:#20211E; color:#f0eee9; }
-  .p5 .kick{ color:#d17462; }
-  .p5 h2{ color:#f0eee9; }
-  .p5 .cap{ color:#c1bdb5; }
-  .p5 .sub{ color:#d17462; font-size:8.5pt; letter-spacing:.082em; }
-  .p5 .body{ color:#f0eee9; }
-  .p5 .note{ color:#c1bdb5; top:531.3pt; }
-  .p5 .foot{ border-top-color:#c1bdb5; }
-  .p5 .foot span{ color:#f0eee9; }
-  .p5 .foot .r{ color:#d17462; }
-  .p5 .kv{ position:absolute; left:510pt; width:292pt; }
-  .p5 .kv .k{ font-size:6.5pt; line-height:1.2; font-weight:700; letter-spacing:.092em; color:#c1bdb5; }
-  .p5 .kv .v{ font-size:9pt; line-height:1.2; margin-top:3.2pt; margin-bottom:11.2pt; }
-  .p5 .kv .v:last-child{ margin-bottom:0; }
-
-  /* ================= PROJECT 02 — ECHOES OF FOSSILS =================
-     Different layout language: geological amber-on-slate, horizontal strata bands,
-     full-bleed strips, asymmetric masonry — no left/right split. */
-  :root{ --slate:#1E2430; --slate2:#28303E; --amber:#D99A4E; --amber-d:#a8712f; --stone:#E9E4DA; --stone-d:#9BA0AA; }
-  .pj2{ background:var(--stone); color:#1B1D22; }
-  .pj2 .kicker{ color:var(--amber-d); }
-  .pj2 .footer{ border-top-color:#1B1D22; }
-  .pj2 .footer .pg{ color:var(--amber-d); }
-  .pj2 h2{ font-size:30pt; font-weight:800; text-transform:uppercase; line-height:1; letter-spacing:-.005em; }
-  .pj2 .strata{ display:flex; height:3.2mm; }
-  .pj2 .strata span{ flex:1; }
-
-  /* ---- P6 cover: full-bleed hero top band, content river below ---- */
-  .p6 .hero{ position:absolute; left:0; top:0; right:0; height:118mm; background:#0d0f13; overflow:hidden; }
-  .p6 .hero img{ width:100%; height:100%; object-fit:cover; opacity:.92; }
-  .p6 .hero .veil{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(13,15,19,.15) 0%, rgba(13,15,19,.05) 45%, rgba(13,15,19,.88) 100%); }
-  .p6 .hero .plate{
-    position:absolute; left:14mm; bottom:8mm; right:14mm; display:flex; justify-content:space-between; align-items:flex-end; color:var(--stone);
-  }
-  .p6 .hero h1{ font-size:44pt; font-weight:800; text-transform:uppercase; line-height:.98; letter-spacing:-.01em; }
-  .p6 .hero h1 em{ color:var(--amber); font-style:normal; }
-  .p6 .hero .sub{ font-size:7.6pt; letter-spacing:.24em; text-transform:uppercase; color:#c8c2b6; text-align:right; line-height:2; }
-  .p6 .question{
-    position:absolute; left:14mm; top:128mm; width:118mm;
-    font-size:13pt; font-weight:700; line-height:1.45; color:#1B1D22;
-  }
-  .p6 .question i{ color:var(--amber-d); }
-  .p6 .motivation{ position:absolute; left:14mm; top:152mm; width:118mm; font-size:7.8pt; line-height:1.8; color:#43464d; }
-  .p6 .pillar{
-    position:absolute; right:14mm; top:126mm; width:118mm; bottom:16mm;
-    display:grid; grid-template-columns:1fr 1fr 1fr; gap:4mm;
-  }
-  .p6 .pillar .pc{ background:var(--slate); color:var(--stone); padding:4mm 4mm 3.5mm; display:flex; flex-direction:column; }
-  .p6 .pillar .pc .n{ font-size:11pt; font-weight:800; color:var(--amber); line-height:1; }
-  .p6 .pillar .pc .t{ font-size:7.6pt; font-weight:800; letter-spacing:.1em; text-transform:uppercase; margin-top:2.4mm; line-height:1.4; }
-  .p6 .pillar .pc p{ font-size:6.4pt; line-height:1.65; color:#B9BEC7; margin-top:1.6mm; }
-
-  /* ---- P7 background & artist research: horizontal strata rows ---- */
-  .p7 .row{ position:absolute; left:14mm; right:14mm; display:flex; gap:5mm; align-items:stretch; }
-  .p7 .row1{ top:42mm; height:64mm; }
-  .p7 .row2{ top:116mm; height:64mm; }
-  .p7 .row .img{ flex:none; background:#0d0f13; overflow:hidden; }
-  .p7 .row .img img{ width:100%; height:100%; object-fit:cover; display:block; filter:saturate(.9); }
-  .p7 .row .txt{ flex:1; padding-top:1mm; }
-  .p7 .row .rt{ font-size:6.6pt; letter-spacing:.2em; text-transform:uppercase; color:var(--amber-d); font-weight:700; }
-  .p7 .row h3{ font-size:12.5pt; font-weight:800; text-transform:uppercase; margin-top:1.6mm; line-height:1.15; }
-  .p7 .row p{ font-size:7.2pt; line-height:1.72; color:#43464d; margin-top:2mm; }
-  .p7 .row .apply{ margin-top:2.4mm; font-size:6.8pt; line-height:1.6; color:#1B1D22; background:#DCD5C6; padding:2.4mm 3mm; }
-  .p7 .row .apply b{ color:var(--amber-d); letter-spacing:.08em; }
-  .p7 .row .cap{ width:58mm; flex:none; }
-
-  /* ---- P8 core metaphors: staggered masonry of 5 strata blocks ---- */
-  .p8 .field{ position:absolute; left:14mm; right:14mm; top:42mm; bottom:16mm;
-    display:grid; grid-template-columns:1fr 1fr 1fr; grid-template-rows:1fr 1fr; gap:4.5mm; }
-  .p8 .mb{ background:#fff; border:.4pt solid #c9c2b2; padding:4mm 4mm 3.5mm; position:relative; }
-  .p8 .mb.dark{ background:var(--slate); border-color:var(--slate); color:var(--stone); }
-  .p8 .mb .no{ font-size:17pt; font-weight:800; color:var(--amber); line-height:1; }
-  .p8 .mb .t{ font-size:8.4pt; font-weight:800; letter-spacing:.08em; text-transform:uppercase; margin-top:2mm; line-height:1.35; }
-  .p8 .mb p{ font-size:6.7pt; line-height:1.66; color:#4b4e55; margin-top:1.8mm; }
-  .p8 .mb.dark p{ color:#B9BEC7; }
-  .p8 .mb .chain{ margin-top:2mm; font-size:6.4pt; letter-spacing:.1em; text-transform:uppercase; color:var(--amber-d); font-weight:700; }
-  .p8 .mb.imgcell{ padding:0; background:#0d0f13; border:none; overflow:hidden; }
-  .p8 .mb.imgcell img{ width:100%; height:100%; object-fit:cover; display:block; opacity:.95; }
-
-  /* ---- P9 system & interaction: full-width pipeline, dark band ---- */
-  .p9 .flowstrip{ position:absolute; left:14mm; right:14mm; top:41mm; display:flex; gap:3mm; }
-  .p9 .fstep{ flex:1; background:var(--slate); color:var(--stone); padding:3.4mm 3.4mm 3mm; position:relative; }
-  .p9 .fstep .no{ font-size:8.5pt; font-weight:800; color:var(--amber); }
-  .p9 .fstep .t{ font-size:7.2pt; font-weight:800; letter-spacing:.08em; text-transform:uppercase; margin-top:1.4mm; line-height:1.35; }
-  .p9 .fstep p{ font-size:6.3pt; line-height:1.6; color:#B9BEC7; margin-top:1.4mm; }
-  .p9 .fstep:after{ content:"→"; position:absolute; right:-3.4mm; top:50%; transform:translateY(-50%);
-    color:var(--amber-d); font-weight:800; font-size:10pt; z-index:2; }
-  .p9 .fstep:last-child:after{ content:""; }
-  .p9 .duo{ position:absolute; left:14mm; right:14mm; top:96mm; bottom:16mm; display:flex; gap:5mm; }
-  .p9 .duo .shot{ flex:1.15; background:#0d0f13; display:flex; flex-direction:column; }
-  .p9 .duo .shot .im{ flex:1; overflow:hidden; }
-  .p9 .duo .shot img{ width:100%; height:100%; object-fit:cover; display:block; }
-  .p9 .duo .shot .cap{ color:#9BA0AA; font-size:6pt; letter-spacing:.12em; text-transform:uppercase; padding:2mm 2.5mm; }
-  .p9 .duo .logic{ flex:1; display:flex; flex-direction:column; }
-  .p9 .duo .logic .h{ font-size:7pt; letter-spacing:.2em; text-transform:uppercase; font-weight:700; color:var(--amber-d); margin-bottom:2mm; }
-  .p9 .behavior{ border-top:.6pt solid #1B1D22; padding:2.2mm 0; }
-  .p9 .behavior .bt{ font-size:7.6pt; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
-  .p9 .behavior .bt span{ color:var(--amber-d); margin-right:2mm; }
-  .p9 .behavior p{ font-size:6.6pt; line-height:1.6; color:#4b4e55; margin-top:.8mm; }
-  .p9 .qband{ margin-top:auto; background:var(--slate); color:var(--stone); padding:3mm 3.5mm; font-size:7.4pt; font-weight:700; line-height:1.55; }
-  .p9 .qband i{ color:var(--amber); font-style:italic; }
-
-  /* ---- P10 summary: dark closing, strata footer motif ---- */
-  .p10{ background:var(--slate); color:var(--stone); }
-  .p10 .kicker{ color:var(--amber); }
-  .p10 .footer{ border-top-color:#3a4252; color:#9BA0AA; }
-  .p10 .footer .pg{ color:var(--amber); }
-  .p10 h2{ color:var(--stone); }
-  .p10 .bigimg{ position:absolute; left:14mm; top:44mm; width:168mm; height:96mm; background:#000; overflow:hidden; }
-  .p10 .bigimg img{ width:100%; height:100%; object-fit:cover; opacity:.94; }
-  .p10 .bigimg .veil{ position:absolute; inset:0; background:linear-gradient(0deg, rgba(13,15,19,.75) 0%, rgba(13,15,19,0) 40%); }
-  .p10 .bigimg .q{ position:absolute; left:5mm; right:5mm; bottom:4mm; color:var(--stone); font-size:9.5pt; font-weight:700; line-height:1.45; }
-  .p10 .bigimg .q i{ color:var(--amber); font-style:italic; }
-  .p10 .bigimg .cap{ position:absolute; left:0; top:98.5mm; width:168mm; }
-  .p10 .bigimg .cap .caption{ color:#9BA0AA; }
-  .p10 .side{ position:absolute; right:14mm; top:44mm; width:87mm; }
-  .p10 .side .blk{ margin-bottom:4mm; }
-  .p10 .side .blk .h{ font-size:6.8pt; letter-spacing:.2em; text-transform:uppercase; color:var(--amber); font-weight:700; margin-bottom:1.6mm; }
-  .p10 .side .blk p{ font-size:7.2pt; line-height:1.7; color:#c8ccd4; }
-  .p10 .side .blk li{ list-style:none; font-size:6.9pt; line-height:1.8; color:#c8ccd4; border-bottom:.3pt solid #3a4252; padding:1.1mm 0; display:flex; justify-content:space-between; }
-  .p10 .side .blk li span:first-child{ color:#8a909c; text-transform:uppercase; font-size:6.2pt; letter-spacing:.08em; padding-top:.5mm; }
-  .p10 .strata-foot{ position:absolute; left:14mm; right:14mm; bottom:16mm; height:4mm; display:flex; }
-  .p10 .strata-foot span{ flex:1; }
-
-  /* ================= PROJECT 03 — THE TRUTH OF DELAY =================
-     Third layout language: CCTV surveillance sheet — concrete grey, mono
-     timestamps, signal-green tape, glitch magenta, vertical spine. */
-  :root{ --conc:#E3E1DC; --c-ink:#191A1C; --c-green:#1F9D55; --c-green-b:#37E07E; --c-mag:#D6379A; --c-d:#6E6F73; }
-  .pj3{ background:var(--conc); color:var(--c-ink); }
-  .pj3 .kicker{ color:var(--c-mag); }
-  .pj3 .footer{ border-top-color:var(--c-ink); }
-  .pj3 .footer .pg{ color:var(--c-mag); }
-  .pj3 h2{ font-size:29pt; font-weight:800; text-transform:uppercase; line-height:1; }
-  .pj3 .mono{ font-family:"Consolas","Courier New",monospace; }
-  .pj3 .spine{ position:absolute; top:0; bottom:0; width:.5pt; background:var(--c-ink); opacity:.55; }
-  .pj3 .stamp{
-    display:inline-block; background:var(--c-ink); color:var(--c-green-b);
-    font-family:"Consolas","Courier New",monospace; font-size:7pt; letter-spacing:.14em;
-    padding:1.2mm 2.6mm; text-transform:uppercase;
-  }
-
-  /* ---- P11 cover: dark CCTV frame, timestamp, split title ---- */
-  .p11{ background:#101113; color:var(--conc); }
-  .p11 .cam{ position:absolute; inset:12mm; border:.6pt solid #3a3c40; }
-  .p11 .cam .corner{ position:absolute; width:8mm; height:8mm; border:1.2pt solid var(--c-green-b); }
-  .p11 .cam .c1{ left:-1pt; top:-1pt; border-right:none; border-bottom:none; }
-  .p11 .cam .c2{ right:-1pt; top:-1pt; border-left:none; border-bottom:none; }
-  .p11 .cam .c3{ left:-1pt; bottom:-1pt; border-right:none; border-top:none; }
-  .p11 .cam .c4{ right:-1pt; bottom:-1pt; border-left:none; border-top:none; }
-  .p11 .feed{ position:absolute; right:12mm; top:12mm; width:112mm; height:186mm; overflow:hidden; }
-  .p11 .feed img{ width:100%; height:100%; object-fit:cover; filter:grayscale(.4) contrast(1.05); opacity:.85; }
-  .p11 .feed .osd{
-    position:absolute; left:4mm; bottom:4mm; font-family:"Consolas","Courier New",monospace;
-    color:var(--c-green-b); font-size:8pt; letter-spacing:.12em; background:rgba(16,17,19,.55); padding:1mm 2mm;
-  }
-  .p11 .feed .scan{ position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(0,0,0,.14) 0 .4mm, transparent .4mm 1.1mm); }
-  .p11 .left{ position:absolute; left:20mm; top:26mm; width:138mm; }
-  .p11 .left .rec{ display:flex; align-items:center; gap:2.5mm; font-family:"Consolas","Courier New",monospace; font-size:7.5pt; letter-spacing:.2em; color:#9a9c9f; }
-  .p11 .left .rec .dot{ width:2.6mm; height:2.6mm; border-radius:50%; background:var(--c-mag); }
-  .p11 h1{ font-size:47pt; font-weight:800; text-transform:uppercase; line-height:.96; margin-top:7mm; letter-spacing:-.008em; }
-  .p11 h1 em{ font-style:normal; color:var(--c-mag); }
-  .p11 .tagline{ margin-top:6mm; font-size:9.5pt; line-height:1.65; color:#c9c8c4; max-width:120mm; }
-  .p11 .tagline b{ color:var(--conc); }
-  .p11 .facts{ position:absolute; left:20mm; bottom:24mm; display:flex; gap:7mm; }
-  .p11 .facts .f .k{ font-family:"Consolas","Courier New",monospace; font-size:6pt; letter-spacing:.18em; text-transform:uppercase; color:var(--c-green-b); }
-  .p11 .facts .f .v{ font-size:7.6pt; font-weight:700; margin-top:1mm; color:var(--conc); }
-  .p11 .foot3{
-    position:absolute; left:20mm; bottom:11mm; font-family:"Consolas","Courier New",monospace;
-    font-size:6.4pt; letter-spacing:.16em; color:#6b6d71; text-transform:uppercase;
-  }
-
-  /* ---- P12 research: spine + staggered offset blocks ---- */
-  .p12 .spine{ left:102mm; }
-  .p12 .lft{ position:absolute; left:14mm; top:40mm; width:80mm; }
-  .p12 .rgt{ position:absolute; left:110mm; right:14mm; top:40mm; }
-  .p12 .qblk{ border-top:1.4pt solid var(--c-ink); padding:2.6mm 0 3.4mm; }
-  .p12 .qblk .qn{ font-family:"Consolas","Courier New",monospace; font-size:6.6pt; letter-spacing:.18em; color:var(--c-mag); text-transform:uppercase; }
-  .p12 .qblk h3{ font-size:10.5pt; font-weight:800; line-height:1.3; margin-top:1.2mm; }
-  .p12 .qblk p{ font-size:6.9pt; line-height:1.66; color:#4a4b4f; margin-top:1.4mm; }
-  .p12 .debord{ display:flex; gap:4mm; margin-bottom:5mm; }
-  .p12 .debord .im{ width:34mm; height:44mm; flex:none; background:#111; overflow:hidden; }
-  .p12 .debord .im img{ width:100%; height:100%; object-fit:cover; display:block; filter:grayscale(1); }
-  .p12 .debord .tx .qt{ font-size:10pt; font-weight:800; line-height:1.4; }
-  .p12 .debord .tx .qt i{ color:var(--c-mag); }
-  .p12 .debord .tx .who{ font-family:"Consolas","Courier New",monospace; font-size:6.4pt; letter-spacing:.14em; text-transform:uppercase; color:var(--c-d); margin-top:1.6mm; }
-  .p12 .debord .tx p{ font-size:7pt; line-height:1.7; color:#4a4b4f; margin-top:2mm; }
-  .p12 .link3{ background:var(--c-ink); color:var(--conc); padding:3.4mm 4mm; font-size:7pt; line-height:1.68; }
-  .p12 .link3 b{ color:var(--c-green-b); letter-spacing:.1em; }
-  .p12 .intro-p{ font-size:7.6pt; line-height:1.78; color:#3c3d41; margin-bottom:4mm; }
-  .p12 .intro-p b{ color:var(--c-ink); }
-
-  /* ---- P13 artist lineage: timeline ledger rows ---- */
-  .p13 .ledger{ position:absolute; left:14mm; right:14mm; top:41mm; }
-  .p13 .lrow{ display:flex; gap:5mm; border-top:.5pt solid var(--c-ink); padding:3.2mm 0; align-items:stretch; }
-  .p13 .lrow:last-child{ border-bottom:.5pt solid var(--c-ink); }
-  .p13 .lrow .yr{ width:26mm; flex:none; font-family:"Consolas","Courier New",monospace; font-size:8.6pt; font-weight:700; color:var(--c-mag); padding-top:.8mm; }
-  .p13 .lrow .im{ width:56mm; height:40mm; flex:none; background:#111; overflow:hidden; }
-  .p13 .lrow .im img{ width:100%; height:100%; object-fit:cover; display:block; filter:saturate(.85); }
-  .p13 .lrow .im.tall{ height:auto; }
-  .p13 .lrow .tx{ flex:1; padding-top:.5mm; }
-  .p13 .lrow .tx h3{ font-size:10.5pt; font-weight:800; text-transform:uppercase; line-height:1.15; }
-  .p13 .lrow .tx .sub{ font-family:"Consolas","Courier New",monospace; font-size:6.2pt; letter-spacing:.14em; text-transform:uppercase; color:var(--c-d); margin-top:1mm; }
-  .p13 .lrow .tx p{ font-size:6.9pt; line-height:1.64; color:#4a4b4f; margin-top:1.6mm; }
-  .p13 .lrow .tx .take{ margin-top:1.8mm; font-size:6.8pt; line-height:1.55; font-weight:700; color:var(--c-ink); background:#d3d0c9; padding:2mm 2.6mm; }
-  .p13 .lrow .tx .take b{ color:var(--c-mag); letter-spacing:.08em; }
-
-  /* ---- P14 system: layered z-index stack + pipeline table ---- */
-  .p14 .stack{ position:absolute; left:14mm; top:41mm; width:128mm; }
-  .p14 .lv{ display:flex; gap:3.5mm; border:.5pt solid var(--c-ink); background:#fff; padding:3mm 3.4mm; margin-bottom:3mm; align-items:baseline; }
-  .p14 .lv.dark{ background:var(--c-ink); color:var(--conc); border-color:var(--c-ink); }
-  .p14 .lv .z{ font-family:"Consolas","Courier New",monospace; font-size:9pt; font-weight:700; color:var(--c-green); width:16mm; flex:none; }
-  .p14 .lv .b{ flex:1; }
-  .p14 .lv .b .t{ font-size:8.4pt; font-weight:800; letter-spacing:.05em; text-transform:uppercase; }
-  .p14 .lv .b p{ font-size:6.6pt; line-height:1.6; color:#4a4b4f; margin-top:.8mm; }
-  .p14 .lv.dark .b p{ color:#b9babd; }
-  .p14 .lv .b p code{ font-family:"Consolas","Courier New",monospace; color:var(--c-mag); }
-  .p14 .rtcol{ position:absolute; left:150mm; right:14mm; top:41mm; }
-  .p14 .rtcol .h{ font-family:"Consolas","Courier New",monospace; font-size:6.6pt; letter-spacing:.16em; text-transform:uppercase; color:var(--c-green); margin-bottom:2mm; }
-  .p14 .pipe{ width:100%; border-collapse:collapse; }
-  .p14 .pipe td{ border-bottom:.4pt solid #b7b5af; padding:1.9mm 0; font-size:6.9pt; vertical-align:top; }
-  .p14 .pipe td:first-child{ font-family:"Consolas","Courier New",monospace; font-weight:700; color:var(--c-ink); width:34%; padding-right:2mm; }
-  .p14 .pipe td:last-child{ color:#4a4b4f; line-height:1.55; }
-  .p14 .score{ margin-top:4mm; background:var(--c-ink); color:var(--c-green-b); padding:3.4mm 4mm; font-family:"Consolas","Courier New",monospace; font-size:8.6pt; letter-spacing:.04em; }
-  .p14 .score .lbl{ color:#8b8d91; font-size:6.2pt; letter-spacing:.18em; text-transform:uppercase; display:block; margin-bottom:1.6mm; }
-  .p14 .shot{ position:absolute; left:150mm; right:14mm; top:118mm; bottom:16mm; background:#111; overflow:hidden; display:flex; flex-direction:column; }
-  .p14 .shot .im{ flex:1; overflow:hidden; }
-  .p14 .shot img{ width:100%; height:100%; object-fit:cover; display:block; }
-  .p14 .shot .cap{ color:#9a9c9f; font-size:5.8pt; letter-spacing:.1em; text-transform:uppercase; padding:1.6mm 2mm; }
-
-  /* ---- P15 state machine + testing: quadrant dark/light ---- */
-  .p15 .top4{ position:absolute; left:14mm; right:14mm; top:41mm; display:flex; gap:3.5mm; }
-  .p15 .st{ flex:1; padding:3.4mm 3.4mm 3mm; color:var(--conc); position:relative; }
-  .p15 .st .ph{ font-family:"Consolas","Courier New",monospace; font-size:6.2pt; letter-spacing:.16em; text-transform:uppercase; color:var(--c-green-b); }
-  .p15 .st .t{ font-size:9.5pt; font-weight:800; text-transform:uppercase; margin-top:1.2mm; }
-  .p15 .st p{ font-size:6.5pt; line-height:1.6; color:#b9babd; margin-top:1.4mm; }
-  .p15 .st .arr{ position:absolute; right:-3.6mm; top:45%; color:var(--c-mag); font-weight:800; font-size:10pt; z-index:2; }
-  .p15 .st:last-child .arr{ display:none; }
-  .p15 .bot{ position:absolute; left:14mm; right:14mm; top:96mm; bottom:20mm; display:flex; gap:5mm; }
-  .p15 .bot .usr{ flex:1.05; display:flex; flex-direction:column; gap:3.5mm; }
-  .p15 .bot .usr .pair2{ flex:.55; overflow:hidden; background:#111; position:relative; }
-  .p15 .bot .usr .pair2 img{ width:100%; height:100%; object-fit:cover; display:block; filter:saturate(.85); }
-  .p15 .bot .usr .pair2 span{ position:absolute; left:2mm; top:2mm; font-family:"Consolas","Courier New",monospace; font-size:6pt; letter-spacing:.14em; background:rgba(16,17,19,.7); color:var(--c-green-b); padding:.8mm 1.6mm; text-transform:uppercase; }
-  .p15 .bot .usr{ flex:1.05; display:flex; flex-direction:column; gap:3.5mm; }
-  .p15 .bot .usr .pair{ display:flex; gap:3.5mm; flex:1; }
-  .p15 .bot .usr .pair .ph{ flex:1; background:#111; overflow:hidden; position:relative; }
-  .p15 .bot .usr .pair .ph img{ width:100%; height:100%; object-fit:cover; display:block; filter:saturate(.9); }
-  .p15 .bot .usr .pair .ph span{ position:absolute; left:2mm; top:2mm; font-family:"Consolas","Courier New",monospace; font-size:6pt; letter-spacing:.14em; background:rgba(16,17,19,.7); color:var(--c-green-b); padding:.8mm 1.6mm; text-transform:uppercase; }
-  .p15 .bot .find{ flex:1; }
-  .p15 .bot .find .h{ font-size:7pt; letter-spacing:.2em; text-transform:uppercase; font-weight:700; color:var(--c-mag); margin-bottom:2mm; }
-  .p15 .bot .find p{ font-size:7pt; line-height:1.7; color:#3c3d41; margin-bottom:2.6mm; }
-  .p15 .bot .find .band{ background:var(--c-ink); color:var(--conc); padding:3mm 3.4mm; font-size:7.2pt; font-weight:700; line-height:1.55; }
-  .p15 .bot .find .band i{ color:var(--c-green-b); font-style:italic; }
-
-  /* ================= PROJECT 04 — EMOTION BECOMES SOUND =================
-     Fourth layout: white music-score sheet — faint staff lines, electric blue,
-     oversized serif titles, wave hero, horizontal loop diagram. */
-  :root{ --score:#FAFAF7; --s-ink:#14141A; --s-blue:#2447E0; --s-blue-l:#7C93F0; --s-grey:#9A9AA0; }
-  .pj4{ background:var(--score); color:var(--s-ink); }
-  .pj4 .kicker{ color:var(--s-blue); }
-  .pj4 .footer{ border-top-color:var(--s-ink); }
-  .pj4 .footer .pg{ color:var(--s-blue); }
-  .pj4 .serif{ font-family:Georgia,"Times New Roman",serif; }
-  .pj4 h2{ font-family:Georgia,"Times New Roman",serif; font-weight:700; font-size:34pt; line-height:1.02; letter-spacing:-.01em; }
-  .pj4 .staff{
-    position:absolute; left:14mm; right:14mm; height:12mm;
-    background:repeating-linear-gradient(0deg, #E4E4DE 0 .3pt, transparent .3pt 2.4mm);
-  }
-  .pj4 .bluenote{ color:var(--s-blue); }
-
-  /* ---- P17 cover: full-bleed wave + serif overlay ---- */
-  .p17 .hero{ position:absolute; inset:0; background:#0B0C10; overflow:hidden; }
-  .p17 .hero img{ width:100%; height:100%; object-fit:cover; opacity:.88; }
-  .p17 .hero .veil{ position:absolute; inset:0; background:linear-gradient(90deg, rgba(11,12,16,.92) 0%, rgba(11,12,16,.55) 46%, rgba(11,12,16,.12) 100%); }
-  .p17 .hero .grid-lines{ position:absolute; inset:0;
-    background:repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 .4pt, transparent .4pt 9mm); }
-  .p17 .plate{ position:absolute; left:16mm; top:26mm; width:150mm; color:#F2F1EC; }
-  .p17 .plate .k4{ font-size:7pt; letter-spacing:.3em; text-transform:uppercase; color:var(--s-blue-l); font-weight:700; }
-  .p17 .plate h1{ font-family:Georgia,"Times New Roman",serif; font-size:46pt; font-weight:700; line-height:1.03; margin-top:6mm; }
-  .p17 .plate h1 em{ font-style:italic; color:var(--s-blue-l); }
-  .p17 .plate .cn4{ margin-top:4mm; font-size:9pt; letter-spacing:.42em; color:#B9BAC0; }
-  .p17 .plate .sub4{ margin-top:7mm; font-size:8.4pt; line-height:1.8; color:#C9CACF; max-width:118mm; }
-  .p17 .plate .sub4 b{ color:#F2F1EC; }
-  .p17 .chips{ position:absolute; left:16mm; bottom:16mm; display:flex; gap:3mm; }
-  .p17 .chips .chip{ border:.5pt solid #55575E; color:#C9CACF; font-size:6.6pt; letter-spacing:.16em; text-transform:uppercase; padding:1.8mm 3.4mm; }
-  .p17 .chips .chip.hot{ border-color:var(--s-blue-l); color:var(--s-blue-l); }
-  .p17 .pgnum4{ position:absolute; right:16mm; bottom:16mm; font-family:Georgia,serif; font-style:italic; font-size:8pt; color:#8C8D93; }
-
-  /* ---- P18 concept: giant pull-quote left, columns right ---- */
-  .p18 .pull{
-    position:absolute; left:14mm; top:40mm; width:96mm;
-    font-family:Georgia,serif; font-size:21pt; line-height:1.32; font-weight:700;
-  }
-  .p18 .pull em{ color:var(--s-blue); font-style:italic; }
-  .p18 .pull .who{ font-family:"Helvetica Neue",Arial,sans-serif; font-size:6.6pt; letter-spacing:.22em; text-transform:uppercase; color:var(--s-grey); margin-top:4mm; font-weight:700; }
-  .p18 .cols{ position:absolute; left:118mm; right:14mm; top:40mm; }
-  .p18 .cols .cb{ border-top:1.2pt solid var(--s-ink); padding:2.6mm 0 3.6mm; }
-  .p18 .cols .cb .h{ font-size:7.6pt; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
-  .p18 .cols .cb .h span{ color:var(--s-blue); margin-right:2mm; }
-  .p18 .cols .cb p{ font-size:7.1pt; line-height:1.72; color:#4A4A50; margin-top:1.4mm; }
-  .p18 .note-strip{ position:absolute; left:14mm; bottom:16mm; width:96mm;
-    font-size:7pt; line-height:1.7; color:#4A4A50; border-left:2.2pt solid var(--s-blue); padding-left:4mm; }
-  .p18 .note-strip b{ color:var(--s-ink); }
-
-  /* ---- P19 interaction: loop pipeline + three channel cards ---- */
-  .p19 .loop{ position:absolute; left:14mm; right:14mm; top:41mm; display:flex; align-items:center; gap:0; }
-  .p19 .loop .node{ flex:1; border:1pt solid var(--s-ink); background:#fff; padding:2.6mm 2.4mm; text-align:center; position:relative; }
-  .p19 .loop .node.alt{ background:var(--s-ink); color:#F2F1EC; border-color:var(--s-ink); }
-  .p19 .loop .node .t{ font-size:6.9pt; font-weight:800; letter-spacing:.06em; text-transform:uppercase; line-height:1.3; }
-  .p19 .loop .node .cn{ font-size:6pt; color:var(--s-grey); margin-top:.8mm; }
-  .p19 .loop .node.alt .cn{ color:#8C8D93; }
-  .p19 .loop .arr{ flex:none; width:7mm; text-align:center; color:var(--s-blue); font-weight:800; font-size:10pt; }
-  .p19 .loop{ position:absolute; left:14mm; right:14mm; top:41mm; display:flex; align-items:center; gap:0; }
-  .p19 .ret{ position:absolute; left:14mm; right:14mm; top:66.5mm; height:6mm;
-    border:1pt solid var(--s-blue); border-top:none; border-radius:0 0 3mm 3mm; overflow:hidden; }
-  .p19 .ret .lbl{ position:absolute; left:50%; top:1.6mm; transform:translateX(-50%);
-    background:var(--score); padding:0 3mm; font-size:6.4pt; letter-spacing:.18em; text-transform:uppercase; color:var(--s-blue); font-weight:700; white-space:nowrap; }
-  .p19 .chans{ position:absolute; left:14mm; right:14mm; top:82mm; bottom:16mm; display:flex; gap:4.5mm; }
-  .p19 .chans .ch{ flex:1; display:flex; flex-direction:column; background:#fff; border:1pt solid #D9D9D3; }
-  .p19 .chans .ch .im{ height:52mm; background:#101216; overflow:hidden; }
-  .p19 .chans .ch .im img{ width:100%; height:100%; object-fit:cover; }
-  .p19 .chans .ch .bd{ padding:3mm 3.2mm 3.4mm; }
-  .p19 .chans .ch .k{ font-family:"Consolas","Courier New",monospace; font-size:6.4pt; letter-spacing:.16em; color:var(--s-blue); font-weight:700; text-transform:uppercase; }
-  .p19 .chans .ch h3{ font-size:10pt; font-weight:800; text-transform:uppercase; margin-top:1.2mm; }
-  .p19 .chans .ch p{ font-size:6.7pt; line-height:1.64; color:#4A4A50; margin-top:1.4mm; }
-  .p19 .chans .ch .map{ margin-top:auto; background:var(--s-ink); color:var(--s-blue-l); font-family:"Consolas","Courier New",monospace; font-size:6.6pt; padding:2mm 3.2mm; letter-spacing:.06em; }
-
-  /* ---- P20 sound: dark statement + cycle + closing question ---- */
-  .p20{ background:#0B0C10; color:#F2F1EC; }
-  .p20 .kicker{ color:var(--s-blue-l); }
-  .p20 .footer{ border-top-color:#3A3B41; color:#8C8D93; }
-  .p20 .footer .pg{ color:var(--s-blue-l); }
-  .p20 h2{ color:#F2F1EC; }
-  .p20 .body{ position:absolute; left:14mm; top:42mm; width:104mm; font-size:7.4pt; line-height:1.78; color:#C1C2C7; }
-  .p20 .body p + p{ margin-top:3mm; }
-  .p20 .body b{ color:#F2F1EC; }
-  .p20 .cycle{
-    position:absolute; right:14mm; top:42mm; width:120mm;
-    font-family:Georgia,serif; font-size:17.5pt; line-height:1.5; text-align:center; font-weight:700;
-  }
-  .p20 .cycle .st{ display:inline-block; margin:0 1.5mm; }
-  .p20 .cycle .st.a{ color:var(--s-blue-l); }
-  .p20 .cycle .dot{ color:#55575E; }
-  .p20 .cycle .lbl4{ display:block; font-family:"Helvetica Neue",Arial,sans-serif; font-size:6.4pt; letter-spacing:.2em; text-transform:uppercase; color:#8C8D93; margin-top:4mm; }
-  .p20 .wave{ position:absolute; right:14mm; top:78mm; width:120mm; height:52mm; overflow:hidden; border:.5pt solid #3A3B41; }
-  .p20 .wave img{ width:100%; height:100%; object-fit:cover; opacity:.9; }
-  .p20 .q{ position:absolute; left:14mm; right:14mm; bottom:22mm;
-    font-family:Georgia,serif; font-size:16pt; line-height:1.45; text-align:center; font-weight:700; }
-  .p20 .q .no{ color:#8C8D93; text-decoration:line-through; text-decoration-color:#55575E; }
-  .p20 .q .yes{ color:var(--s-blue-l); font-style:italic; }
-
-  /* ================= PROJECT 05 — BECOMING CAT =================
-     Fifth layout: warm feline — cream ground, caramel & rust accents,
-     rounded cards, paw-dot rhythm, four-state table. */
-  :root{ --cream:#F6F1E7; --f-ink:#2B2320; --f-cara:#C07A3A; --f-rust:#9C4A2F; --f-grey:#8B8378; --f-line:#E2D9C8; }
-  .pj5{ background:var(--cream); color:var(--f-ink); }
-  .pj5 .kicker{ color:var(--f-rust); }
-  .pj5 .footer{ border-top-color:var(--f-ink); }
-  .pj5 .footer .pg{ color:var(--f-rust); }
-  .pj5 .pawrow{ display:flex; gap:2.2mm; align-items:center; }
-  .pj5 .pawrow i{ width:2.2mm; height:2.2mm; border-radius:50%; background:var(--f-cara); display:inline-block; }
-  .pj5 .pawrow i.big{ width:3.4mm; height:3.4mm; }
-
-  /* ---- P21 cover: big photo right, statement left ---- */
-  .p21 .shot{ position:absolute; left:0; top:0; width:150mm; height:210mm; background:#181410; overflow:hidden; }
-  .p21 .shot img{ width:100%; height:100%; object-fit:cover; opacity:.94; }
-  .p21 .shot .cap5{ position:absolute; left:5mm; bottom:4.5mm; color:#D8D0C2; font-size:6pt; letter-spacing:.14em; text-transform:uppercase; background:rgba(24,20,16,.65); padding:1.2mm 2.4mm; }
-  .p21 .right{ position:absolute; left:162mm; right:14mm; top:22mm; }
-  .p21 h1{ font-size:40pt; font-weight:800; line-height:1; letter-spacing:-.01em; margin-top:4mm; }
-  .p21 h1 em{ color:var(--f-cara); font-style:normal; }
-  .p21 .cn5{ font-size:9.5pt; letter-spacing:.4em; color:var(--f-grey); margin-top:3.5mm; }
-  .p21 .sub5{ margin-top:7mm; font-size:7.8pt; line-height:1.8; color:#554C44; }
-  .p21 .sub5 b{ color:var(--f-ink); }
-  .p21 .statement{ margin-top:7mm; border-left:2.4pt solid var(--f-rust); padding-left:4mm;
-    font-size:10.5pt; font-weight:800; line-height:1.5; text-transform:uppercase; letter-spacing:.04em; }
-  .p21 .statement span{ display:block; font-size:7pt; font-weight:400; letter-spacing:.18em; color:var(--f-grey); margin-top:2mm; text-transform:uppercase; }
-  .p21 .kw{ margin-top:7mm; display:flex; flex-wrap:wrap; gap:2.2mm; }
-  .p21 .kw span{ border:1pt solid var(--f-cara); color:var(--f-rust); border-radius:6mm; font-size:6.4pt; letter-spacing:.16em; text-transform:uppercase; padding:1.4mm 3.4mm; font-weight:700; }
-
-  /* ---- P22 four states: gesture grid ---- */
-  .p22 .grid{ position:absolute; left:14mm; right:14mm; top:46mm; bottom:16mm;
-    display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:4mm; }
-  .p22 .gs{ background:#FFFDF8; border:1pt solid var(--f-line); border-radius:4mm; padding:3.6mm 4mm 3.2mm; display:flex; flex-direction:column; position:relative; }
-  .p22 .gs .no{ position:absolute; right:4mm; top:3mm; font-size:15pt; font-weight:800; color:var(--f-cara); opacity:.55; }
-  .p22 .gs .g{ font-size:7.4pt; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--f-rust); }
-  .p22 .gs h3{ font-size:12.5pt; font-weight:800; text-transform:uppercase; margin-top:1.4mm; line-height:1.1; }
-  .p22 .gs .state{ display:flex; gap:2.5mm; margin-top:2.2mm; font-size:6.6pt; letter-spacing:.1em; text-transform:uppercase; }
-  .p22 .gs .state .lb{ color:var(--f-grey); width:14mm; flex:none; font-weight:700; }
-  .p22 .gs .state .vl{ font-weight:800; }
-  .p22 .gs p{ font-size:6.8pt; line-height:1.62; color:#554C44; margin-top:2mm; }
-  .p22 .gs .snd{ margin-top:auto; background:var(--f-ink); color:#F6F1E7; border-radius:2.6mm;
-    font-family:"Consolas","Courier New",monospace; font-size:6.8pt; letter-spacing:.1em; padding:1.8mm 3mm; text-transform:uppercase; }
-  .p22 .gs .snd b{ color:#E8B07A; }
-  .p22 .flowline{ position:absolute; left:14mm; right:14mm; top:40.5mm; display:flex; align-items:center; gap:2.5mm;
-    font-family:"Consolas","Courier New",monospace; font-size:6.6pt; letter-spacing:.14em; text-transform:uppercase; color:var(--f-grey); white-space:nowrap; }
-  .p22 .flowline b{ color:var(--f-rust); }
-
-  /* ---- P23 system & conclusion: pipeline + photo ---- */
-  .p23 .pipe{ position:absolute; left:14mm; right:14mm; top:40mm; display:flex; gap:0; align-items:stretch; }
-  .p23 .pipe .st{ flex:1; background:#FFFDF8; border:1pt solid var(--f-line); border-radius:3mm; padding:2.8mm 3mm; text-align:center; }
-  .p23 .pipe .st.dark{ background:var(--f-ink); color:var(--cream); border-color:var(--f-ink); }
-  .p23 .pipe .st .n{ font-family:"Consolas","Courier New",monospace; font-size:6pt; letter-spacing:.16em; color:var(--f-cara); text-transform:uppercase; }
-  .p23 .pipe .st .t{ font-size:7.6pt; font-weight:800; text-transform:uppercase; margin-top:1mm; line-height:1.25; }
-  .p23 .pipe .st .d{ font-size:6.2pt; color:var(--f-grey); margin-top:.8mm; line-height:1.45; }
-  .p23 .pipe .arr{ flex:none; width:6mm; display:flex; align-items:center; justify-content:center; color:var(--f-cara); font-weight:800; font-size:10pt; }
-  .p23 .duo{ position:absolute; left:14mm; right:14mm; top:76mm; bottom:16mm; display:flex; gap:5mm; }
-  .p23 .duo .im{ flex:1.1; background:#181410; border-radius:4mm; overflow:hidden; position:relative; }
-  .p23 .duo .im img{ width:100%; height:100%; object-fit:cover; opacity:.95; }
-  .p23 .duo .im .cap5{ position:absolute; left:4mm; bottom:4mm; right:4mm; color:#D8D0C2; font-size:6pt; letter-spacing:.12em; text-transform:uppercase; }
-  .p23 .duo .tx{ flex:1; display:flex; flex-direction:column; }
-  .p23 .duo .tx .h{ font-size:7pt; letter-spacing:.2em; text-transform:uppercase; color:var(--f-rust); font-weight:700; margin-bottom:2mm; }
-  .p23 .duo .tx p{ font-size:7.2pt; line-height:1.74; color:#554C44; margin-bottom:2.6mm; }
-  .p23 .duo .tx p b{ color:var(--f-ink); }
-  .p23 .duo .final{ margin-top:auto; background:var(--f-cara); color:#FFF8EC; border-radius:3mm; padding:3.4mm 4mm;
-    font-size:9pt; font-weight:800; line-height:1.45; text-transform:uppercase; letter-spacing:.03em; }
-  .p23 .duo .final span{ display:block; font-size:6.6pt; font-weight:400; letter-spacing:.14em; margin-top:1.6mm; opacity:.85; text-transform:none; }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ji Ke Han — Experimental Media</title>
+<meta name="description" content="Portfolio of Ji Ke Han (纪柯含) — interactive installation, real-time audiovisual systems and experimental moving image. DMA4, Xiamen University.">
+<meta name="theme-color" content="#0b0b0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0a'/%3E%3Ccircle cx='16' cy='9' r='5' fill='none' stroke='%23eceae4'/%3E%3Cpath d='M16 14v10M9 30l7-6 7 6' fill='none' stroke='%23eceae4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
 </head>
-<body> <!-- ==================== PAGE 1 / COVER ==================== -->
-<!-- PAGE 0 / INTRODUCTION -->
-<section class="page p0">
-  <div class="top">
-    <span><b>Portfolio</b> &nbsp;·&nbsp; Experimental Media · DMA4 · 2026</span>
-    <span>Created and Designed by <b>Ji Ke Han</b></span>
-  </div>
+<body>
 
-  <div class="who">
-    <div class="name blk">Ji Ke Han <span>纪柯含</span></div>
-  </div>
+<div class="wall" aria-hidden="true">
+  <picture>
+      <source type="image/avif" srcset="img/wall-sm.avif 900w, img/wall.avif 1792w" sizes="(max-width:480px) 417px, (max-width:680px) 728px, (max-width:1024px) 1096px, 1712px">
+      <source type="image/webp" srcset="img/wall-sm.webp 900w, img/wall.webp 1792w" sizes="(max-width:480px) 417px, (max-width:680px) 728px, (max-width:1024px) 1096px, 1712px">
+      <img src="img/wall.webp" alt="" width="1792" height="1024" fetchpriority="high" decoding="async">
+    </picture>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<div class="rig rig-hero" data-rig></div>
 
-  <div class="statement">
-    <div class="h">Personal Statement</div>
-    <p>
-      <span style="white-space:nowrap;word-spacing:-0.1236pt">I am a digital media art student working across <b>interactive installation, real-time
-      audiovisual systems and experimental moving image</b>. My practice explores how bodily</span>
-      actions become data, and how the images and sounds returned by a system shape our
-      experience of ourselves and our surroundings.
-    </p>
-    <p>
-      Across these five projects, I investigate repetition and self-monitoring, the accumulation
-      and disappearance of bodily traces, delayed self-images, expression-driven sound, and
-      embodied interpretations of animal communication. <b>The body is the connecting thread:</b>
-      a source of input, a subject of observation and a means of participation.
-    </p>
-    <p>
-      Using TouchDesigner and MediaPipe alongside video editing and sound design, I develop
-      relationships between movement, data and sensory feedback. My approach combines conceptual
-      research with prototyping and observation, asking how clearly participants can understand a
-      system and how that understanding changes their behaviour. Through this portfolio, I bring
-      together my interests in <b>embodied interaction, perception and experimental audiovisual
-      practice</b>.
-    </p>
-  </div>
+<header class="nav">
+  <a class="nav-mark" href="#top">Ji Ke Han</a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#works">Works</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-  <div class="cols">
-    <div class="col works">
-      <div class="h blk"><em>01</em>Works</div>
-      <div class="items">
-        <div class="item"><span class="t">The Loop of Obsession</span><span class="d">Audiovisual · 2026</span></div>
-        <div class="item"><span class="t">Echoes of Fossils</span><span class="d">Installation · 2025</span></div>
-        <div class="item"><span class="t">The Truth of Delay</span><span class="d">Installation · 2025</span></div>
-        <div class="item"><span class="t">Emotion Becomes Sound</span><span class="d">Sound · 2025</span></div>
-        <div class="item"><span class="t">Becoming Cat</span><span class="d">Gesture · 2025</span></div>
-      </div>
+<main class="shell">
+
+<!-- ============================ HERO ============================ -->
+<section id="top" class="hero wrap" data-zone="hero">
+  <div class="hero-top">
+    <div>
+      <p class="eyebrow" data-rv>Portfolio &nbsp;·&nbsp; Experimental Media · DMA4 · 2026</p>
+      <h1 class="hero-name" data-rv data-rv-d="1">Ji Ke Han</h1>
+      <p class="hero-cn" data-rv data-rv-d="2">纪柯含</p>
     </div>
-    <div class="col side">
-      <div class="h blk"><em>02</em>Profile</div>
-      <div class="items">
-        <div class="item"><span class="t">Xiamen University</span><span class="d">2023 – 2027</span></div>
-        <div class="item"><span class="t">Digital Media Art, B.A.</span><span class="d">Undergraduate</span></div>
-        <div class="item"><span class="t">Liaoning, China</span><span class="d">B. 2004</span></div>
-      </div>
-    </div>
-    <div class="col side">
-      <div class="h blk"><em>03</em>Skills</div>
-      <div class="items">
-        <div class="item"><span class="t">TouchDesigner / MediaPipe</span><span class="d">Realtime · Tracking</span></div>
-        <div class="item"><span class="t">Audition / After Effects</span><span class="d">Sound · Motion</span></div>
-        <div class="item"><span class="t">Direction &amp; Editing</span><span class="d">Experimental film</span></div>
-      </div>
-    </div>
+    <p class="eyebrow" data-rv data-rv-d="3">Created and Designed by <b>Ji Ke Han</b></p>
   </div>
 
-  <div class="contact-strip">
-    Tel <b>183 0982 5628</b> &nbsp;·&nbsp; Email <b>1125032658@qq.com</b>
+  <div class="hero-statement">
+    <p class="lbl" data-rv>Personal Statement</p>
+    <p class="p" data-rv data-rv-d="1">I am a digital media art student working across <b>interactive installation, real-time audiovisual systems and experimental moving image</b>. My practice explores how bodily actions become data, and how the images and sounds returned by a system shape our experience of ourselves and our surroundings.</p>
+    <p class="p" data-rv data-rv-d="2">Across these five projects, I investigate repetition and self-monitoring, the accumulation and disappearance of bodily traces, delayed self-images, expression-driven sound, and embodied interpretations of animal communication. <b>The body is the connecting thread:</b> a source of input, a subject of observation and a means of participation.</p>
+    <p class="p" data-rv data-rv-d="3">Using TouchDesigner and MediaPipe alongside video editing and sound design, I develop relationships between movement, data and sensory feedback. My approach combines conceptual research with prototyping and observation, asking how clearly participants can understand a system and how that understanding changes their behaviour. Through this portfolio, I bring together my interests in <b>embodied interaction, perception and experimental audiovisual practice</b>.</p>
   </div>
 
-  <div class="foot">
-    <span class="l">Selected Works - Interactive &amp; Experimental Media</span>
-    <span class="m">Ji Ke Han · DMA4 2324805</span>
-    <span class="r">00 / 23</span>
+  <div class="hero-foot" data-rv>
+    <p class="hero-contact">Tel <b>183 0982 5628</b> &nbsp;·&nbsp; Email <b>1125032658@qq.com</b></p>
+    <p class="hero-scroll"><span>Scroll</span><i></i></p>
   </div>
 </section>
 
-<!-- ==================== PAGE 2 / PROJECT 01 TITLE ==================== -->
-<section class="page pj1 p1">
-  <div class="panel"></div>
-  <img src="assets/1-hero.webp" alt="Film still from The Loop of Obsession" style="left:0;top:188.45pt;width:486pt;height:198.51pt" loading="lazy" decoding="async">
-  <div class="k1">Project 01 / Experimental Moving Image</div>
-  <div class="fig">FIG. 01 / FILM STILL - THE LOOP OF OBSESSION</div>
-  <div class="q">Is obsession helping me,<br>or controlling me?</div>
-  <div class="k2">Repetition / Self-monitoring / Inner noise</div>
-
-  <div class="k3">DMA4 / Experimental Media / Project 01</div>
-  <h1>The Loop<br>of<br>Obsession</h1>
-  <div class="k4">Experimental film / Audiovisual research</div>
-  <div class="hr" style="top:215pt"></div>
-  <div class="core">Core idea</div>
-  <div class="txt" style="top:247.3pt">
-    Rooted in my experience of creative anxiety, The Loop of Obsession explores the inner command
-    to keep working, correcting and repeating, even when a task is complete. It treats obsession
-    as an internalised supervisor that makes stopping feel impossible.
-  </div>
-  <div class="txt" style="top:313.3pt">
-    The journal first proposed Parasitism, Proliferation, Dissolution and Echo as a script
-    framework. The finished film develops the theme through text, bodily traces, abstract textures
-    and disrupted images. <span style="white-space:nowrap;word-spacing:-0.0203pt">The four stages guide the research rather than define fixed chapters</span>
-    in the film.
-  </div>
-  <div class="pts">
-    <div><b>01</b><span>Repetition as an internalised control loop</span></div>
-    <div><b>02</b><span>Body, text and texture as visual metaphors</span></div>
-    <div><b>03</b><span>From a four-part script to film experimentation</span></div>
-  </div>
-  <div class="hr" style="top:533pt"></div>
-  <div class="sig">JI KE HAN</div>
-  <div class="sig2">DMA4 / 2324805 / EXPERIMENTAL MEDIA</div>
-  <div class="sig3">MOVING IMAGE / GENERATIVE VISUALS / SOUND</div>
-</section>
-
-<!-- ==================== PAGE 3 / CONCEPT & DEVELOPMENT ==================== -->
-<section class="page pj1 p2">
-  <div class="kick" style="top:35.2pt">Project 01 / Concept &amp; Development</div>
-  <h2 style="top:58.91pt">From Script to Sensation</h2>
-  <div class="lead">
-    The project began with a question: is obsession helping me, or controlling me? The journal
-    describes perfectionism and repeated self-correction as an internalised form of supervision.
-    The film translates that concern into unstable images and contradictory fragments of thought.
-  </div>
-
-  <div class="sub l">01 / Early Script Framework</div>
-  <div class="body" style="top:193.6pt;font-size:9.2pt">
-    The journal proposed a ten-minute, four-part script. These were development ideas, not a
-    shot-by-shot account of the submitted film.
-  </div>
-  <div class="stage" style="top:236.1pt">PARASITISM</div>
-  <div class="body" style="top:253.6pt">
-    An unfillable glass and repeated pouring give form to an obligation that cannot be satisfied.
-  </div>
-  <div class="stage" style="top:288.1pt">PROLIFERATION</div>
-  <div class="body" style="top:305.6pt">
-    Multiple versions of the self suggest the growth of internal conflict and <span style="white-space:nowrap">self-monitoring.</span>
-  </div>
-  <div class="stage" style="top:340.1pt">DISSOLUTION</div>
-  <div class="body" style="top:357.6pt">
-    Hands attempting to grasp particles turn the wish to control obsession into a bodily struggle.
-  </div>
-  <div class="stage" style="top:392.1pt">ECHO</div>
-  <div class="body" style="top:409.6pt">
-    An emptied space and residual traces imagine what remains after intense activity.
-  </div>
-
-  <div class="sub r">02 / Translation into the Film</div>
-  <img src="assets/1-still-0200.webp" alt="Film still at 02:00 — text over a distorted interior" style="left:414pt;top:194pt;width:388pt;height:218.2pt" loading="lazy" decoding="async">
-  <div class="cap" style="left:414pt;top:419.7pt">FILM STILL / 02:00 / TEXT OVER A DISTORTED INTERIOR</div>
-  <div class="body r" style="top:440.6pt">
-    The submitted film uses written fragments, bodily shadows, abstract textures and disrupted
-    spaces. The four stages remain a conceptual scaffold; the images are presented here as
-    selected moments, without assigning the original script timings to the finished work.
-  </div>
-
-  <div class="note" style="top:533.3pt">
-    Research basis: journal pp. 3-11 and 17-28. The original script and the finished film are
-    distinct stages of development.
-  </div>
-
-  <div class="foot">
-    <span class="l">The Loop of Obsession / Experimental Moving Image</span>
-    <span class="m">Ji Ke Han / DMA4 2324805</span>
-    <span class="r">02 / 23</span>
-  </div>
-</section>
-
-<!-- ==================== PAGE 4 / FILM LANGUAGE ==================== -->
-<section class="page pj1 p3">
-  <div class="kick">Project 01 / Film Language &amp; Creative Development</div>
-  <h2>From Inner Pressure<br>to Moving Image</h2>
-  <div class="lead">
-    The research begins with creative anxiety and the feeling that a task is never finished. In
-    the film, text, bodily shadows and image disruption translate this internal pressure into a
-    visual experience of conflict and unstable self-perception.
-  </div>
-
-  <div class="col" style="left:40pt">
-    <img src="assets/1-still-0018.webp" alt="Film still at 00:18" loading="lazy" decoding="async">
-    <div class="fig">FIG. 4.1 / FILM STILL / 00:18</div>
-    <div class="hr"></div>
-    <div class="sub">01 &nbsp;Conflicting Inner Voices</div>
-    <div class="body">
-      The phrases “Maybe it is also a part of me” and “I can't stand it for another minute” occupy
-      the same image. Their contradiction connects the journal's experience of <span style="white-space:nowrap">self-pressure</span> with a
-      tension between rejecting obsession and recognising it as part of the self.
-    </div>
-    <div class="tail">High-contrast colour and on-screen text.</div>
-  </div>
-
-  <div class="col" style="left:299pt">
-    <img src="assets/1-still-0313.webp" alt="Film still at 03:13" loading="lazy" decoding="async">
-    <div class="fig">FIG. 4.2 / FILM STILL / 03:13</div>
-    <div class="hr"></div>
-    <div class="sub">02 &nbsp;The Body as a Trace</div>
-    <div class="body">
-      A head-and-hand shadow falls across a textured surface. The body appears through its outline
-      rather than a clear portrait. This indirect image connects the journal's concern with
-      self-observation to a visible trace of presence, leaving the self partly obscured.
-    </div>
-    <div class="tail">Bodily shadow on a textured surface.</div>
-  </div>
-
-  <div class="col" style="left:558pt">
-    <img src="assets/1-still-0348.webp" alt="Film still at 03:48" loading="lazy" decoding="async">
-    <div class="fig">FIG. 4.3 / FILM STILL / 03:48</div>
-    <div class="hr"></div>
-    <div class="sub">03 &nbsp;An Unstable Image</div>
-    <div class="body">
-      Black-and-white forms are stretched into horizontal bands and interrupted by bright gaps.
-      This fragmentation gives visual form to the journal's theme of disintegration: the image
-      becomes difficult to hold together, making instability part of the viewing experience.
-    </div>
-    <div class="tail">Horizontal tearing and loss of visual coherence.</div>
-  </div>
-
-  <div class="band">
-    <div class="b1">Creative Translation</div>
-    <div class="b2">Personal Experience &nbsp;&gt;&nbsp; Visual Metaphor &nbsp;&gt;&nbsp; Film Experiment &nbsp;&gt;&nbsp; Reflection</div>
-  </div>
-
-  <div class="foot">
-    <span class="l">The Loop of Obsession / Experimental Moving Image</span>
-    <span class="m">Ji Ke Han / DMA4 2324805</span>
-    <span class="r">03 / 23</span>
-  </div>
-</section>
-
-<!-- ==================== PAGE 5 / IMAGE STUDIES ==================== -->
-<section class="page pj1 p4">
-  <div class="kick" style="top:35.2pt">Project 01 / Image Studies</div>
-  <h2 style="top:58.91pt">Colour, Surface and Space</h2>
-  <div class="lead">
-    Across the film, recognisable traces coexist with abstract interference. Contrasts in colour
-    and surface move between bodily presence and visual uncertainty, developing the journal's
-    concern with the persistence of inner pressure.
-  </div>
-
-  <img src="assets/1-still-0018.webp" alt="Film still at 00:18" style="left:40pt;top:163pt;width:240pt;height:135pt" loading="lazy" decoding="async">
-  <img src="assets/1-still-0313.webp" alt="Film still at 03:13" style="left:294pt;top:163pt;width:240pt;height:135pt" loading="lazy" decoding="async">
-  <img src="assets/1-still-0052.webp" alt="Film still at 00:52" style="left:40pt;top:348pt;width:240pt;height:135pt" loading="lazy" decoding="async">
-  <img src="assets/1-still-0120.webp" alt="Film still at 01:20" style="left:294pt;top:348pt;width:240pt;height:135pt" loading="lazy" decoding="async">
-
-  <div class="cap" style="left:40pt;top:305.5pt">00:18 / SATURATED COLOUR</div>
-  <div class="cap" style="left:294pt;top:305.5pt">03:13 / MUTED BODY TRACE</div>
-  <div class="cap" style="left:40pt;top:490.5pt">00:52 / ABSTRACT FILAMENTS</div>
-  <div class="cap" style="left:294pt;top:490.5pt">01:20 / REFLECTIVE TEXTURE</div>
-
-  <div class="sub" style="top:160.8pt">01 / Colour as Pressure</div>
-  <div class="body" style="top:182.6pt">
-    Intense blue and magenta flatten the first image into stark divisions. The shadow sequence
-    uses softer, desaturated colour and a recognisable hand. This contrast lets intensity vary
-    rather than fixing every psychological state to red, white or black.
-  </div>
-
-  <div class="sub" style="top:345.8pt">02 / Surface as Metaphor</div>
-  <div class="body" style="top:367.6pt">
-    A pale, filament-like form and a granular reflective surface share an unstable, fragmentary
-    appearance. Read alongside the journal's imagery of dust, spores and erosion, these textures
-    offer material analogies for thoughts that spread and resist a fixed shape.
-  </div>
-
-  <div class="note">
-    The journal's particle metaphor develops into a wider vocabulary of unstable surfaces,
-    fragmented forms and bodily traces.
-  </div>
-
-  <div class="foot">
-    <span class="l">The Loop of Obsession / Experimental Moving Image</span>
-    <span class="m">Ji Ke Han / DMA4 2324805</span>
-    <span class="r">04 / 23</span>
-  </div>
-</section>
-
-<!-- ==================== PAGE 6 / OUTCOME & REFLECTION ==================== -->
-<section class="page pj1 p5">
-  <div class="kick" style="top:35.2pt">Project 01 / Outcome &amp; Reflection</div>
-  <h2 style="top:58.91pt">Making Inner Pressure Visible</h2>
-
-  <img src="assets/1-still-0533.webp" alt="Film still at 05:33 — a softened, partly obscured form" style="left:40pt;top:117pt;width:438pt;height:246.3pt" loading="lazy" decoding="async">
-  <div class="cap" style="left:40pt;top:370.8pt">FILM STILL / 05:33 / A SOFTENED, PARTLY OBSCURED FORM</div>
-
-  <div class="sub" style="left:510pt;top:114.42pt;letter-spacing:.0709em">Work Information</div>
-  <div class="kv" style="top:140.6pt">
-    <div class="k">TITLE</div><div class="v">The Loop of Obsession</div>
-    <div class="k">FORMAT</div><div class="v">Experimental moving image</div>
-    <div class="k">VIDEO FILE</div><div class="v">1920 x 1080 / 30 fps</div>
-    <div class="k">FILE DURATION</div><div class="v">07:19.69 (approximately 7 min 20 sec)</div>
-    <div class="k">AUTHOR</div><div class="v">Ji Ke Han</div>
-  </div>
-  <div class="body" style="left:510pt;top:326.5pt;width:292pt;font-size:8.7pt;line-height:12.5pt">
-    The supplied video is the primary record of the work. The stills in this case study are
-    extracted from that file and labelled with their source times.
-  </div>
-
-  <div class="sub" style="left:40pt;top:400pt">Reflection</div>
-  <div class="body" style="left:40pt;top:422.3pt;width:438pt;font-size:9.4pt;line-height:14pt">
-    The clearest connection between research and image lies in the tension between recognition and
-    disruption: text makes inner conflict readable, while shadows and broken surfaces keep the self
-    <span style="white-space:nowrap;word-spacing:-0.1134pt">uncertain. The film gives the research a sensory form without needing to illustrate every action in the early</span>
-    script.
-  </div>
-
-  <div class="sub" style="left:510pt;top:400pt">Further Development</div>
-  <div class="body" style="left:510pt;top:422.6pt;width:292pt;font-size:9.1pt;line-height:13pt">
-    A further edit could give viewers more time to recognise bodily traces between intense
-    effects, and test whether each text fragment adds meaning or explains too much. Audience
-    feedback would help assess whether the intended pressure is communicated.
-  </div>
-
-  <div class="note">
-    Research informed by personal experience and the journal's discussion of internalised
-    discipline. The central question remains whether the impulse to keep working supports the self
-    or begins to control it.
-  </div>
-
-  <div class="foot">
-    <span class="l">The Loop of Obsession / Experimental Moving Image</span>
-    <span class="m">Ji Ke Han / DMA4 2324805</span>
-    <span class="r">05 / 23</span>
-  </div>
-</section>
-
-<!-- ==================== PAGE 6 / PROJECT 02 COVER ==================== -->
-<section class="page pj2 p6">
-  <div class="hero">
-    <img src="assets/2-particle.webp" alt="Particle sedimentation visual" loading="lazy" decoding="async">
-    <div class="veil"></div>
-    <div class="plate">
-      <h1>Echoes of<br><em>Fossils</em></h1>
-      <div class="sub">Interactive Installation · Project 02<br>TouchDesigner · Body Motion · Deep Time</div>
-    </div>
-  </div>
-
-  <div class="question">
-    “Will humans become extinct like dinosaurs?” <i>— the question the whole work is built on.</i>
-  </div>
-
-  <div class="motivation">
-    I started from an anxiety larger than one lifetime: contemporary people seek meaning in speed and
-    output, yet on a geological scale (Deep Time), human civilisation may be no more than a thin layer of
-    sediment. The work turns the audience's breath, movements and pauses into visible deposits — each
-    visitor becomes the raw material of a “future fossil”.
-  </div>
-
-  <div class="pillar">
-    <div class="pc"><div class="n">Ⅰ</div><div class="t">Human as Future Fossil</div><p>Motion is captured and transformed into particle deposits — the audience is being “recorded by future geology”.</p></div>
-    <div class="pc"><div class="n">Ⅱ</div><div class="t">Time as Material Force</div><p>Time is not an abstract pass but something layered, compressed and deformed — visible as texture and noise.</p></div>
-    <div class="pc"><div class="n">Ⅲ</div><div class="t">Meaning Disintegration</div><p>Traces are fragile: covered, eroded, dissolved. The audience must assign meaning to disappearance themselves.</p></div>
-  </div>
-
-  <div class="footer">
-    <span>Echoes of Fossils — Interactive Installation</span>
-    <span>Ji Ke Han · DMA4 2324805</span>
-    <span class="pg">06 / 23</span>
-  </div>
-</section>
-
-<!-- ==================== PAGE 7 / BACKGROUND & ARTIST RESEARCH ==================== -->
-<section class="page pj2 p7">
-  <div class="head" style="position:absolute; left:14mm; top:13mm; right:14mm;">
-    <div class="kicker">Project 02 &nbsp;/&nbsp; Background &amp; Artist Research</div>
-    <h2>Reading Extinction<br>through Nihilism</h2>
-  </div>
-  <div class="strata" style="position:absolute; left:14mm; right:14mm; top:37mm;">
-    <span style="background:#1B1D22"></span><span style="background:#3a4252"></span>
-    <span style="background:#D99A4E"></span><span style="background:#9BA0AA"></span>
-    <span style="background:#1B1D22"></span><span style="background:#c9c2b2"></span>
-  </div>
-
-  <div class="row row1">
-    <div class="img" style="width:78mm;"><img src="assets/2-spiral.webp" alt="Deep time spiral diagram" loading="lazy" decoding="async"></div>
-    <div class="txt">
-      <div class="rt">Background Study — 2.1 Deep Time &amp; Nihilism</div>
-      <h3>When Meaning Meets Millions of Years</h3>
-      <p>
-        Extending the time scale to millions of years, the research asks: what remains of human
-        civilisation? Can technology offer a new way of “leaving traces”? The work visualises deep-time
-        thinking — the body in the present is an instant, but a trace can last millions of years. The
-        aggregation, fission and weathering of particles stand for the immense force of time; forms driven
-        by breathing yet constantly vanishing imply the fragility of meaning.
-      </p>
-      <div class="apply"><b>APPLIED →</b> &nbsp;Meaning is “not given but created”: the system dissolves every fixed image of the viewer and opens a space for self-assigned meaning.</div>
-    </div>
-  </div>
-
-  <div class="row row2">
-    <div class="img" style="width:78mm;"><img src="assets/2-substitute.webp" alt="Alexandra Daisy Ginsberg, The Substitute, 2019" loading="lazy" decoding="async"></div>
-    <div class="txt">
-      <div class="rt">Artist Research — 3.1 Alexandra Daisy Ginsberg</div>
-      <h3>The Substitute (2019)</h3>
-      <p>
-        A life-sized northern white rhino wanders a white void, its form and sound switching constantly
-        between pixelation and realism — a “digital resurrection” that questions the contradictory human
-        desire to recreate life through technology.
-      </p>
-      <div class="apply"><b>APPLIED →</b> &nbsp;Designing on the truth/falsehood boundary: particle textures switch between clear human form and fragmented, pixelated states — motion intensity deliberately lowers resolution, making “becoming fossilised” feel distorted.</div>
-    </div>
-  </div>
-
-  <div class="footer">
-    <span>Extinction narratives · Post-humanism · Future Fossils (M. Vanden Eynde)</span>
-    <span>Ji Ke Han · DMA4 2324805</span>
-    <span class="pg">07 / 23</span>
-  </div>
-</section>
-
-<!-- ==================== PAGE 8 / CORE METAPHORS ==================== -->
-<section class="page pj2 p8">
-  <div class="head" style="position:absolute; left:14mm; top:13mm; right:14mm;">
-    <div class="kicker">Project 02 &nbsp;/&nbsp; Concept Development</div>
-    <h2>Five Core Metaphors,<br>One Stratigraphy</h2>
-  </div>
-
-  <div class="field">
-    <div class="mb"><div class="no">01</div><div class="t">The Sedimentation of Time</div>
-      <p>Time as a material force: layered, compressed, deformed. Actions are never shown directly — they become texture, noise and particles slowly deposited in the visual system.</p>
-      <div class="chain">Existence → a layer in the strata</div></div>
-    <div class="mb imgcell"><img src="assets/2-hand.webp" alt="Weathered trace texture" loading="lazy" decoding="async"></div>
-    <div class="mb dark"><div class="no">02</div><div class="t">The Fossilization of the Trace</div>
-      <p>Small movements are translated into abstract lines, then compressed, weathered and dissipated through the feedback structure.</p>
-      <div class="chain">Behaviour → Trace → Remnant → Fossil</div></div>
-    <div class="mb dark"><div class="no">03</div><div class="t">Self-Definition</div>
-      <p>Why do I leave traces? Is disappearance also valuable? The system gives no answers — stepping into the capture area already means “I am willing to be recorded”.</p>
-      <div class="chain">Existence itself is self-assigned</div></div>
-    <div class="mb imgcell"><img src="assets/2-skull.webp" alt="Future fossil sculpture reference" loading="lazy" decoding="async"></div>
-    <div class="mb"><div class="no">04</div><div class="t">Dissolution of Meaning</div>
-      <p>Fossils are “remnants of the absence of life”. The image granularises, distorts, loses resolution — traces are absorbed, covered and eroded by natural process.</p>
-      <div class="chain">Meaning is flattened &amp; folded, not kept</div></div>
-  </div>
-
-  <div class="footer">
-    <span>Sedimentation · Fossilization · Self-definition · Dissolution · Echo</span>
-    <span>Ji Ke Han · DMA4 2324805</span>
-    <span class="pg">08 / 23</span>
-  </div>
-</section>
-
-<!-- ==================== PAGE 9 / INTERACTION LOGIC & SYSTEM ==================== -->
-<section class="page pj2 p9">
-  <div class="head" style="position:absolute; left:14mm; top:13mm; right:14mm;">
-    <div class="kicker">Project 02 &nbsp;/&nbsp; Interaction Design &amp; TD System</div>
-    <h2>Motion In,<br>Strata Out</h2>
-  </div>
-
-  <div class="flowstrip">
-    <div class="fstep"><div class="no">A</div><div class="t">Input Capture</div><p>Depth camera / optical flow captures the silhouette, motion velocity and stop/motion state.</p></div>
-    <div class="fstep"><div class="no">B</div><div class="t">Image Pre-process</div><p>Brightness, level, ramp and filtering; background subtraction and contour extraction.</p></div>
-    <div class="fstep"><div class="no">C</div><div class="t">Morphological Generation</div><p>Noise / Ramp / Transform / Composite build the evolving texture of the body's outline.</p></div>
-    <div class="fstep"><div class="no">D</div><div class="t">Core Processing</div><p>Feedback + Blur + Displace — time accumulates: deposition, disturbance, fossilisation.</p></div>
-    <div class="fstep"><div class="no">E</div><div class="t">Final Output</div><p>Pixelation and final composite; echo / delay sound responds to the visual state.</p></div>
-  </div>
-
-  <div class="duo">
-    <div class="shot">
-      <div class="im"><img src="assets/2-td-net.webp" alt="TouchDesigner network of Echoes of Fossils" loading="lazy" decoding="async"></div>
-      <div class="cap">Fig. — TouchDesigner network · Feedback / Noise / Displace / Composite (project screenshot)</div>
-    </div>
-    <div class="logic">
-      <div class="h">Audience Behaviour — Three Layers</div>
-      <div class="behavior"><div class="bt"><span>①</span>Instinctive</div><p>Approach the screen, swing arms, test whether the body is caught — searching for cause and effect.</p></div>
-      <div class="behavior"><div class="bt"><span>②</span>Learning</div><p>The feedback is delayed and sedimented; visitors slow down and use larger, continuous trajectories.</p></div>
-      <div class="behavior"><div class="bt"><span>③</span>Reflective</div><p>Standing still to watch time accumulate; the interaction turns from entertainment to philosophy.</p></div>
-      <div class="qband">“Why does my action disappear?” &nbsp;<i>“Will I become the background of others?”</i></div>
-    </div>
-  </div>
-
-  <div class="footer">
-    <span>Video Device In → Flip / Math → Edge → Noise → Feedback → Output</span>
-    <span>Ji Ke Han · DMA4 2324805</span>
-    <span class="pg">09 / 23</span>
-  </div>
-</section>
-
-<!-- ==================== PAGE 10 / PROJECT 02 SUMMARY ==================== -->
-<section class="page pj2 p10">
-  <div class="head" style="position:absolute; left:14mm; top:14mm; right:14mm;">
-    <div class="kicker">Project 02 &nbsp;/&nbsp; Summary &amp; Reflection</div>
-    <h2>We Are Already<br>Fossils in the Making</h2>
-  </div>
-
-  <div class="bigimg">
-    <img src="assets/2-td-geo.webp" alt="Echoes of Fossils — final visual state" loading="lazy" decoding="async">
-    <div class="veil"></div>
-    <div class="q">“Even if we do eventually disappear, <i>will the traces we leave behind still hold any significance?</i>”</div>
-  </div>
-  <div class="bigimg cap" style="position:absolute; left:14mm; top:142mm; width:168mm; background:none;">
-    <div class="caption">Final state — texture-driven instanced geometry, the silhouette weathered into sediment relief; realtime render, TouchDesigner.</div>
-  </div>
-
-  <div class="side">
-    <div class="blk">
-      <div class="h">Reflection</div>
-      <p>The work turned “Nihilism &amp; Post-Nihilism” and civilisation on a geological scale into concrete visual language — noise- and feedback-driven textures, instance height (tz) and audio-driven echoes resembling geological sedimentation.</p>
-    </div>
-    <div class="blk">
-      <div class="h">Medium &amp; Technology</div>
-      <ul>
-        <li><span>Realtime visuals</span><span>TouchDesigner TOPs</span></li>
-        <li><span>Body tracking</span><span>Depth cam · Optical flow</span></li>
-        <li><span>Time evolution</span><span>Feedback · Noise · Displace</span></li>
-        <li><span>3D layer</span><span>Instancing · PBR render</span></li>
-        <li><span>Sound</span><span>Echo / delay, audio-driven</span></li>
+<!-- ============================ WORKS INDEX ============================ -->
+<section id="works" class="idx" data-zone="index">
+  <div class="wrap idx-in">
+    <div>
+      <p class="eyebrow" data-rv>Works / Projects</p>
+      <ul class="idx-list">
+        <li class="idx-row" data-title="The Loop of Obsession" data-meta="Audiovisual · 2026" data-pose="obsession" data-rv>
+          <a href="#work-01"><span class="t">The Loop of Obsession</span><span class="m">Audiovisual · 2026</span></a>
+        </li>
+        <li class="idx-row" data-title="Echoes of Fossils" data-meta="Installation · 2025" data-pose="fossils" data-rv data-rv-d="1">
+          <a href="#work-02"><span class="t">Echoes of Fossils</span><span class="m">Installation · 2025</span></a>
+        </li>
+        <li class="idx-row" data-title="The Truth of Delay" data-meta="Installation · 2025" data-pose="delay" data-rv data-rv-d="2">
+          <a href="#work-03"><span class="t">The Truth of Delay</span><span class="m">Installation · 2025</span></a>
+        </li>
+        <li class="idx-row" data-title="Emotion Becomes Sound" data-meta="Sound · 2025" data-pose="sound" data-rv data-rv-d="3">
+          <a href="#work-04"><span class="t">Emotion Becomes Sound</span><span class="m">Sound · 2025</span></a>
+        </li>
+        <li class="idx-row" data-title="Becoming Cat" data-meta="Gesture · 2025" data-pose="cat" data-rv>
+          <a href="#work-05"><span class="t">Becoming Cat</span><span class="m">Gesture · 2025</span></a>
+        </li>
       </ul>
+      <p class="idx-hint lbl" data-rv><span class="on-fine">Hover or focus a work — the body in the frame takes its posture.</span><span class="on-coarse">Tap a work to open it.</span></p>
     </div>
-    <div class="blk">
-      <div class="h">Next</div>
-      <p>GLSL optimisation and GPU particles for finer weathering; Kinect / LiDAR for precise physical interaction; Arduino-driven physical output as a multimodal extension.</p>
-    </div>
-  </div>
 
-  <div class="strata-foot">
-    <span style="background:#0d0f13"></span><span style="background:#3a4252"></span>
-    <span style="background:#D99A4E"></span><span style="background:#8a909c"></span>
-    <span style="background:#c8ccd4"></span><span style="background:#1E2430"></span>
-  </div>
-
-  <div class="footer">
-    <span>Echoes of Fossils · 2025</span>
-    <span>Ji Ke Han · DMA4 2324805</span>
-    <span class="pg">10 / 23</span>
-  </div>
-</section>
-
-<!-- ==================== PAGE 11 / PROJECT 03 COVER (CCTV) ==================== -->
-<section class="page pj3 p11">
-  <div class="cam">
-    <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
-  </div>
-  <div class="feed">
-    <img src="assets/3-sync-error.webp" alt="Delayed surveillance feed" loading="lazy" decoding="async">
-    <div class="scan"></div>
-    <div class="osd">L 11:55:22&nbsp; SYNC ERROR DETECTED — USER EXPERIENCING VISUAL DISCONNECTION</div>
-  </div>
-
-  <div class="left">
-    <div class="rec"><span class="dot"></span> REC &nbsp;·&nbsp; DMA4 · EXPERIMENTAL MEDIA · PROJECT 03 &nbsp;·&nbsp; 2025</div>
-    <h1>The Truth<br>of <em>Delay</em></h1>
-    <div class="tagline">
-      An interactive installation that inserts a <b>two-second latency</b> into live video feedback
-      inside a social-media-like interface — breaking the assumed synchrony between action and
-      image, and asking what happens to identity when the feedback loop becomes unreliable.
-    </div>
-  </div>
-
-  <div class="facts">
-    <div class="f"><div class="k">Input</div><div class="v">Webcam · MediaPipe Face Mesh</div></div>
-    <div class="f"><div class="k">Signal path</div><div class="v">JS → Node.js / WebSocket → TouchDesigner</div></div>
-    <div class="f"><div class="k">Latency</div><div class="v">Deliberate 2s visual delay</div></div>
-  </div>
-  <div class="foot3">CAM_03 · THE TRUTH OF DELAY · SIGNAL MONITORED BY JI KE HAN · DMA4 2324805</div>
-</section>
-
-<!-- ==================== PAGE 12 / RESEARCH & DEBORD ==================== -->
-<section class="page pj3 p12">
-  <div class="head" style="position:absolute; left:14mm; top:13mm; right:14mm;">
-    <div class="kicker">Project 03 &nbsp;/&nbsp; Research Questions &amp; Theory</div>
-    <h2>Why Do We Trust<br>the Screen More?</h2>
-  </div>
-  <div class="stamp" style="position:absolute; right:14mm; top:16mm;">SIGNAL ANALYSIS — 3 QUESTIONS</div>
-  <div class="spine"></div>
-
-  <div class="lft">
-    <div class="intro-p">
-      Real-time media culture treats immediacy as natural and transparent. But synchrony is
-      <b>technologically constructed and fragile</b>. The project interrupts this assumption with
-      controlled latency, revealing that immediacy is a designed effect — and examining how delayed
-      feedback reshapes self-awareness, behaviour and emotion.
-    </div>
-    <div class="debord">
-      <div class="im"><img src="assets/3-debord.webp" alt="The Society of the Spectacle" loading="lazy" decoding="async"></div>
-      <div class="tx">
-        <div class="qt">“Everything that was directly lived has moved away into <i>representation</i>.”</div>
-        <div class="who">Guy Debord — The Society of the Spectacle, 1967</div>
-        <p>Identity becomes something performed, edited, filtered and displayed for spectatorship —
-        social media intensifies the condition.</p>
+    <div class="idx-view" data-rv data-rv-d="1">
+      <p class="idx-meta lbl">Audiovisual · 2026</p>
+      <div class="idx-frame">
+        <picture>
+      <source type="image/avif" srcset="img/1-hero-sm.avif 900w, img/1-hero.avif 1298w" sizes="(max-width:480px) 352px, (max-width:680px) 615px, (max-width:1024px) 928px, 582px">
+      <source type="image/webp" srcset="img/1-hero-sm.webp 900w, img/1-hero.webp 1298w" sizes="(max-width:480px) 352px, (max-width:680px) 615px, (max-width:1024px) 928px, 582px">
+      <img src="img/1-hero.webp" alt="Film still from The Loop of Obsession" class="is-on" loading="lazy" decoding="async">
+    </picture>
+        <picture>
+      <source type="image/avif" srcset="img/2-particle.avif">
+      <img src="img/2-particle.webp" alt="Echoes of Fossils — particle deposits" loading="lazy" decoding="async">
+    </picture>
+        <picture>
+      <source type="image/avif" srcset="img/3-sync-error-sm.avif 900w, img/3-sync-error.avif 1289w" sizes="(max-width:480px) 373px, (max-width:680px) 652px, (max-width:1024px) 983px, 617px">
+      <source type="image/webp" srcset="img/3-sync-error-sm.webp 900w, img/3-sync-error.webp 1289w" sizes="(max-width:480px) 373px, (max-width:680px) 652px, (max-width:1024px) 983px, 617px">
+      <img src="img/3-sync-error.webp" alt="The Truth of Delay — sync error" loading="lazy" decoding="async">
+    </picture>
+        <picture>
+      <source type="image/avif" srcset="img/4-wave-hero-sm.avif 900w, img/4-wave-hero.avif 1670w" sizes="(max-width:480px) 373px, (max-width:680px) 652px, (max-width:1024px) 983px, 617px">
+      <source type="image/webp" srcset="img/4-wave-hero-sm.webp 900w, img/4-wave-hero.webp 1670w" sizes="(max-width:480px) 373px, (max-width:680px) 652px, (max-width:1024px) 983px, 617px">
+      <img src="img/4-wave-hero.webp" alt="Emotion Becomes Sound — sound field" loading="lazy" decoding="async">
+    </picture>
+        <picture>
+      <source type="image/avif" srcset="img/5-pose-sm.avif 900w, img/5-pose.avif 1800w" sizes="(max-width:480px) 373px, (max-width:680px) 652px, (max-width:1024px) 983px, 617px">
+      <source type="image/webp" srcset="img/5-pose-sm.webp 900w, img/5-pose.webp 1800w" sizes="(max-width:480px) 373px, (max-width:680px) 652px, (max-width:1024px) 983px, 617px">
+      <img src="img/5-pose.webp" alt="Becoming Cat — interaction demonstration" loading="lazy" decoding="async">
+    </picture>
+        <div class="rig" data-rig></div>
       </div>
-    </div>
-    <div class="link3"><b>TRANSLATED INTO →</b> &nbsp;Participants stand before a live camera while the screen shows a delayed version of themselves. As interaction continues, users prioritise the screen image over their body — performing for their own future image.</div>
-  </div>
-
-  <div class="rgt">
-    <div class="qblk">
-      <div class="qn">Question 01</div>
-      <h3>Why do people trust the screen more than their physical presence?</h3>
-      <p>The screen becomes a mirror that feels more believable than reality itself; individuals prioritise how they appear on screen over how they exist in space.</p>
-    </div>
-    <div class="qblk">
-      <div class="qn">Question 02</div>
-      <h3>Can delayed feedback alter natural behaviour?</h3>
-      <p>Users begin predicting future images of themselves; natural movement transforms into controlled performance — the body adapts to satisfy the delayed screen.</p>
-    </div>
-    <div class="qblk">
-      <div class="qn">Question 03</div>
-      <h3>When does the digital self outweigh the real self?</h3>
-      <p>Online identity is constructed, filtered, optimised. The participant may start valuing the digital image more than real-time physical presence.</p>
-    </div>
-  </div>
-
-  <div class="footer">
-    <span>Spectacle · Delayed self-perception · Screen as behavioural control</span>
-    <span>Ji Ke Han · DMA4 2324805</span>
-    <span class="pg">12 / 23</span>
-  </div>
-</section>
-
-<!-- ==================== PAGE 13 / ARTIST LINEAGE (LEDGER) ==================== -->
-<section class="page pj3 p13">
-  <div class="head" style="position:absolute; left:14mm; top:13mm; right:14mm;">
-    <div class="kicker">Project 03 &nbsp;/&nbsp; Artist References</div>
-    <h2>A Lineage of Mediated Selves</h2>
-  </div>
-  <div class="stamp" style="position:absolute; right:14mm; top:16mm;">ARCHIVE — 3 ENTRIES</div>
-
-  <div class="ledger">
-    <div class="lrow">
-      <div class="yr">1969→</div>
-      <div class="im"><img src="assets/3-paik.webp" alt="Nam June Paik installation" loading="lazy" decoding="async"></div>
-      <div class="tx">
-        <h3>Nam June Paik</h3>
-        <div class="sub">Video feedback &amp; the electronic self</div>
-        <p>Live camera systems, feedback loops and distorted broadcast signals let audiences observe themselves through technological mediation rather than direct experience.</p>
-        <div class="take"><b>TAKEN →</b> participants also experience themselves through a screen system — but the delayed screen adds tension between the body and its future image.</div>
-      </div>
-    </div>
-    <div class="lrow">
-      <div class="yr">2019</div>
-      <div class="im"><img src="assets/3-ref-rhino.webp" alt="The Substitute, Alexandra Daisy Ginsberg" loading="lazy" decoding="async"></div>
-      <div class="tx">
-        <h3>Alexandra Daisy Ginsberg — The Substitute</h3>
-        <div class="sub">Digital resurrection · real vs. generated</div>
-        <p>A northern white rhino flickers between pixelation and realism in a white void, questioning the human desire to recreate life through technology.</p>
-        <div class="take"><b>TAKEN →</b> designing on the truth/falsehood boundary — the mediated image deliberately flickers between authentic and synthetic states.</div>
-      </div>
-    </div>
-    <div class="lrow">
-      <div class="yr">REF</div>
-      <div class="im"><img src="assets/3-ref-feedback.webp" alt="Video feedback study" loading="lazy" decoding="async"></div>
-      <div class="tx">
-        <h3>Video Feedback &amp; Media Theory</h3>
-        <div class="sub">Time, delay, perception — acceleration compresses perception</div>
-        <p>Immediacy is a form of control; delay exposes the infrastructural nature of vision. The project operationalises these ideas by making temporal distortion directly perceptible.</p>
-        <div class="take"><b>TAKEN →</b> latency is reframed as a critical aesthetic condition, not a technical flaw — destabilising the relation between action and self-image.</div>
+      <div class="idx-cap">
+        <span class="t">The Loop of Obsession</span>
+        <a class="go" href="#work-01">View full details →</a>
       </div>
     </div>
   </div>
-
-  <div class="footer">
-    <span>Paik · Ginsberg · Debord — the body, the system, the mediated image</span>
-    <span>Ji Ke Han · DMA4 2324805</span>
-    <span class="pg">13 / 23</span>
-  </div>
 </section>
 
-<!-- ==================== PAGE 14 / SYSTEM ARCHITECTURE ==================== -->
-<section class="page pj3 p14">
-  <div class="head" style="position:absolute; left:14mm; top:13mm; right:14mm;">
-    <div class="kicker">Project 03 &nbsp;/&nbsp; System Architecture &amp; Data</div>
-    <h2>Three Layers of<br>Delayed Truth</h2>
-  </div>
-  <div class="stamp" style="position:absolute; right:14mm; top:16mm;">SYS.CHK — PORT 10000</div>
+<!-- ============================ WORK 01 ============================ -->
+<section id="work-01" class="work" data-zone="work-01">
+  <div class="wrap">
 
-  <div class="stack">
-    <div class="lv dark"><div class="z">z-3</div><div class="b"><div class="t">Authoritative UI Layer — #debug-panel</div><p>Technicolor data text on frosted glass: stability, smile, eye contact — the “algorithmic discipline panel” watching the viewer.</p></div></div>
-    <div class="lv"><div class="z">z-2</div><div class="b"><div class="t">Mirror Portrait Layer — #delayCanvas</div><p>Physical mirror image with a 2-second delay. Core magic: <code>mix-blend-mode: screen</code> — particles dissolve and wrap around the body's edges.</p></div></div>
-    <div class="lv"><div class="z">z-1</div><div class="b"><div class="t">TouchDesigner Visual Curtain — #td-fixed-bg</div><p>Base64 frames delivered at high speed via WebSocket in pure memory; the curtain answers forced smiles with mutations of colourful noise particles.</p></div></div>
-  </div>
-
-  <div class="rtcol">
-    <div class="h">Signal path / behaviour → data</div>
-    <table class="pipe">
-      <tr><td>Frontend (VS Code)</td><td>Webcam feeds MediaPipe Face Mesh; smile, gaze and body stability extracted in JS.</td></tr>
-      <tr><td>Server (Node.js)</td><td>Middleware bridges browser and TD; rotation, filtering, WebSocket relay at minimal latency.</td></tr>
-      <tr><td>TouchDesigner</td><td>OSC In CHOP → data mapping → frame buffer (Queue) → noise / displace / feedback → output.</td></tr>
-      <tr><td>Scoring</td><td>Weighted conformity algorithm turns behaviour into one measurable value.</td></tr>
-    </table>
-    <div class="score"><span class="lbl">Conformity Score</span>SCORE = 0.4×STABILITY + 0.3×SMILE + 0.3×EYE_CONTACT</div>
-  </div>
-  <div class="shot">
-    <div class="im"><img src="assets/3-state-ui.webp" alt="Algorithmic discipline panel" loading="lazy" decoding="async"></div>
-    <div class="cap">Fig. — behavioural analysis engine · stability 98.2% · smile 0.0% · eye contact 99.2%</div>
-  </div>
-
-  <div class="footer">
-    <span>Browser → Node.js / WebSocket → OSC → TouchDesigner</span>
-    <span>Ji Ke Han · DMA4 2324805</span>
-    <span class="pg">14 / 23</span>
-  </div>
-</section>
-
-<!-- ==================== PAGE 15 / STATE MACHINE & TESTING ==================== -->
-<section class="page pj3 p15">
-  <div class="head" style="position:absolute; left:14mm; top:13mm; right:14mm;">
-    <div class="kicker">Project 03 &nbsp;/&nbsp; Behavioural Design &amp; Testing</div>
-    <h2>From Attraction<br>to Collapse</h2>
-  </div>
-  <div class="stamp" style="position:absolute; right:14mm; top:16mm;">SUBJECT TEST — N=2</div>
-
-  <div class="top4">
-    <div class="st" style="background:#191A1C"><div class="ph">Stage 01</div><div class="t">Attraction</div><p>Users meet an appealing interface and begin observing themselves.</p><span class="arr">→</span></div>
-    <div class="st" style="background:#2A2C30"><div class="ph">Stage 02</div><div class="t">Training</div><p>The system rewards stability and smiling, encouraging behavioural adaptation.</p><span class="arr">→</span></div>
-    <div class="st" style="background:#4A4C52"><div class="ph">Stage 03</div><div class="t">Submission</div><p>After holding high scores, users begin repeating approved behaviours.</p><span class="arr">→</span></div>
-    <div class="st" style="background:#D6379A"><div class="ph" style="color:#191A1C">Stage 04</div><div class="t">Collapse</div><p style="color:#24101d">Demands escalate until compliance becomes impossible — a Timer CHOP measures behavioural duration.</p></div>
-  </div>
-
-  <div class="bot">
-    <div class="usr">
-      <div class="pair">
-        <div class="ph"><img src="assets/3-user-a.webp" alt="Student A testing" loading="lazy" decoding="async"><span>SUBJ-A</span></div>
-        <div class="ph"><img src="assets/3-user-b.webp" alt="Student B testing" loading="lazy" decoding="async"><span>SUBJ-B</span></div>
+    <header class="work-head">
+      <div>
+        <p class="work-no" data-rv>Project 01 / Experimental Moving Image</p>
+        <h1 class="work-title" data-rv data-rv-d="1">The Loop<br>of Obsession</h1>
+        <p class="work-tag eyebrow" data-rv data-rv-d="2">Experimental film / Audiovisual research</p>
       </div>
-      <div class="pair2"><img src="assets/3-sync-error.webp" alt="Sync error — delayed feedback state" loading="lazy" decoding="async"><span>SYNC-ERR</span></div>
-    </div>
-    <div class="find">
-      <div class="h">User Testing — Findings</div>
-      <p><b>Student A</b> did not notice the delay at first; on discovering his smile triggered the vibration of TD visuals he kept experimenting — then began wondering whether he was seeing the present self or a past self. “The system responds to me in real time, but the image is not.”</p>
-      <p><b>Student B</b> found the concept interesting but couldn't immediately connect image vibrations to his own smile — with delay and feedback coexisting, causality is hard to read.</p>
-      <div class="band">Lesson: more functions ≠ better. The audience must <i>gradually build an understanding of the system</i> — or they fixate on “what happened” instead of the issues the work raises.</div>
-    </div>
-  </div>
-
-  <div class="footer">
-    <span>State machine · Glitch punishment · Dream reward system</span>
-    <span>Ji Ke Han · DMA4 2324805</span>
-    <span class="pg">15 / 23</span>
-  </div>
-</section>
-
-<!-- ==================== PAGE 16 / PROJECT 04 COVER ==================== -->
-<section class="page pj4 p17">
-  <div class="hero">
-    <img src="assets/4-wave-hero.webp" alt="Waveform and TouchDesigner network" loading="lazy" decoding="async">
-    <div class="grid-lines"></div>
-    <div class="veil"></div>
-  </div>
-  <div class="plate">
-    <div class="k4">DMA4 · Experimental Media · Project 04</div>
-    <h1>Emotion<br>Becomes <em>Sound</em></h1>
-    <div class="cn4">情 绪 实 体 化</div>
-    <div class="sub4">
-      An interactive sound installation in TouchDesigner. The camera reads the audience's
-      <b>eyebrows, eyes and mouth</b> — tiny movements of the face become data, data becomes
-      a sound field that listens back. Emotion is never labelled; it is simply <b>heard</b>.
-    </div>
-  </div>
-  <div class="chips">
-    <div class="chip hot">TouchDesigner</div>
-    <div class="chip">MediaPipe · Face Tracking</div>
-    <div class="chip">Real-time Sound</div>
-    <div class="chip">Interactive Installation · 2025</div>
-  </div>
-  <div class="pgnum4">17 / 23 — Emotion Becomes Sound</div>
-</section>
-
-<!-- ==================== PAGE 17 / CONCEPT ==================== -->
-<section class="page pj4 p18">
-  <div class="head" style="position:absolute; left:14mm; top:13mm; right:14mm;">
-    <div class="kicker">Project 04 &nbsp;/&nbsp; Concept</div>
-  </div>
-  <div class="staff" style="top:20mm;"></div>
-
-  <div class="pull">
-    “Emotion itself is invisible, yet it leaves traces on the body — <em>so the body can play the sound.</em>”
-    <div class="who">Core idea — Emotion Materialised</div>
-  </div>
-
-  <div class="cols">
-    <div class="cb"><div class="h"><span>01</span>The invisible, made audible</div>
-      <p>Emotion is private, brief and hard to capture. But the tightening of brows, the opening and closing of eyes, the shift of mouth corners are tiny surfacings of inner states. The work reads these as dynamic inputs for sound.</p></div>
-    <div class="cb"><div class="h"><span>02</span>No labels, only movement</div>
-      <p>The installation never judges whether a viewer is “happy”, “sad” or “angry”. It attends to the change itself: different people, gestures and expressions simply produce different sound results.</p></div>
-    <div class="cb"><div class="h"><span>03</span>Sound as the bridge</div>
-      <p>Sound becomes the medium between inner emotion and outer space — the fleeting and private turned into a perceivable, shared sound field.</p></div>
-  </div>
-
-  <div class="note-strip"><b>How to read this project:</b> P1 concept (why) → P2 interaction (how the face controls sound) → P3 sound (what experience it finally produces).</div>
-
-  <div class="footer">
-    <span>Emotion Becomes Sound — Concept</span>
-    <span>Ji Ke Han · DMA4 2324805</span>
-    <span class="pg">18 / 23</span>
-  </div>
-</section>
-
-<!-- ==================== PAGE 18 / INTERACTION & MAPPING ==================== -->
-<section class="page pj4 p19">
-  <div class="head" style="position:absolute; left:14mm; top:13mm; right:14mm;">
-    <div class="kicker">Project 04 &nbsp;/&nbsp; Interaction &amp; System</div>
-    <h2>From Expression to Sound</h2>
-  </div>
-
-  <div class="loop">
-    <div class="node alt"><div class="t">Facial Expression</div><div class="cn">面部动作</div></div>
-    <div class="arr">→</div>
-    <div class="node"><div class="t">Face Tracking</div><div class="cn">关键点追踪</div></div>
-    <div class="arr">→</div>
-    <div class="node"><div class="t">Data Mapping</div><div class="cn">Normalize · Remap · Smooth</div></div>
-    <div class="arr">→</div>
-    <div class="node alt"><div class="t">Sound Parameters</div><div class="cn">声音参数</div></div>
-    <div class="arr">→</div>
-    <div class="node"><div class="t">Real-time Sound</div><div class="cn">实时声音</div></div>
-  </div>
-  <div class="ret"><div class="lbl">Listening → adjusts expression — a closed loop</div></div>
-
-  <div class="chans">
-    <div class="ch">
-      <div class="im"><img src="assets/4-net-brow.webp" alt="Eyebrow channel network" loading="lazy" decoding="async"></div>
-      <div class="bd">
-        <div class="k">Channel 01</div>
-        <h3>Eyebrows → Tension</h3>
-        <p>Brow displacement maps to filtering and timbral brightness — a frown literally darkens the sound.</p>
+      <div class="work-meta" data-rv data-rv-d="2">
+        <p class="quote">Is obsession helping me,<br>or controlling me?</p>
+        <p class="lbl">Repetition / Self-monitoring / Inner noise</p>
       </div>
-      <div class="map">EYEBROWS → FILTER / BRIGHTNESS</div>
-    </div>
-    <div class="ch">
-      <div class="im"><img src="assets/4-net-eye.webp" alt="Eye channel network" loading="lazy" decoding="async"></div>
-      <div class="bd">
-        <div class="k">Channel 02</div>
-        <h3>Eyes → Space</h3>
-        <p>Eye opening maps to stereo position and spatial sense — the gaze steers where the sound lives.</p>
+    </header>
+
+    <figure class="fig work-plate" data-rv>
+      <picture>
+      <source type="image/avif" srcset="img/1-hero-sm.avif 900w, img/1-hero.avif 1298w" sizes="(max-width:480px) 354px, (max-width:680px) 617px, (max-width:1024px) 930px, 1344px">
+      <source type="image/webp" srcset="img/1-hero-sm.webp 900w, img/1-hero.webp 1298w" sizes="(max-width:480px) 354px, (max-width:680px) 617px, (max-width:1024px) 930px, 1344px">
+      <img src="img/1-hero.webp" alt="Film still from The Loop of Obsession" width="1298" height="530" loading="lazy" decoding="async" data-lb data-cap="FIG. 01 / FILM STILL — THE LOOP OF OBSESSION">
+    </picture>
+      <figcaption>FIG. 01 / FILM STILL — THE LOOP OF OBSESSION</figcaption>
+    </figure>
+
+    <div class="work-body">
+
+      <div class="cols cols-asym">
+        <div class="blk" data-rv>
+          <p class="lbl">Core idea</p>
+          <p class="p">Rooted in my experience of creative anxiety, The Loop of Obsession explores the inner command to keep working, correcting and repeating, even when a task is complete. It treats obsession as an internalised supervisor that makes stopping feel impossible.</p>
+          <p class="p">The journal first proposed Parasitism, Proliferation, Dissolution and Echo as a script framework. The finished film develops the theme through text, bodily traces, abstract textures and disrupted images. The four stages guide the research rather than define fixed chapters in the film.</p>
+        </div>
+        <ul class="rows" data-rv data-rv-d="1">
+          <li><span class="k">01</span><span class="v">Repetition as an internalised control loop</span></li>
+          <li><span class="k">02</span><span class="v">Body, text and texture as visual metaphors</span></li>
+          <li><span class="k">03</span><span class="v">From a four-part script to film experimentation</span></li>
+        </ul>
       </div>
-      <div class="map">EYES → PANNING / SPACE</div>
-    </div>
-    <div class="ch">
-      <div class="im"><img src="assets/4-net-jaw.webp" alt="Mouth channel network" loading="lazy" decoding="async"></div>
-      <div class="bd">
-        <div class="k">Channel 03</div>
-        <h3>Mouth → Intensity</h3>
-        <p>Jaw opening maps to volume and density — the wider the mouth, the fuller the sound field.</p>
+
+      <div class="blk">
+        <div class="blk-head" data-rv>
+          <p class="eyebrow">Project 01 / Concept &amp; Development</p>
+          <h2 class="h2">From Script to Sensation</h2>
+          <p class="lead">The project began with a question: is obsession helping me, or controlling me? The journal describes perfectionism and repeated self-correction as an internalised form of supervision. The film translates that concern into unstable images and contradictory fragments of thought.</p>
+        </div>
+        <div class="cols cols-2">
+          <div class="blk" data-rv>
+            <p class="lbl">01 / Early Script Framework</p>
+            <p class="p">The journal proposed a ten-minute, four-part script. These were development ideas, not a shot-by-shot account of the submitted film.</p>
+            <div class="card"><p class="n">PARASITISM</p><p class="p">An unfillable glass and repeated pouring give form to an obligation that cannot be satisfied.</p></div>
+            <div class="card"><p class="n">PROLIFERATION</p><p class="p">Multiple versions of the self suggest the growth of internal conflict and self-monitoring.</p></div>
+            <div class="card"><p class="n">DISSOLUTION</p><p class="p">Hands attempting to grasp particles turn the wish to control obsession into a bodily struggle.</p></div>
+            <div class="card"><p class="n">ECHO</p><p class="p">An emptied space and residual traces imagine what remains after intense activity.</p></div>
+          </div>
+          <div class="blk" data-rv data-rv-d="1">
+            <p class="lbl">02 / Translation into the Film</p>
+            <figure class="fig">
+              <picture>
+      <source type="image/avif" srcset="img/1-still-0200-sm.avif 900w, img/1-still-0200.avif 1035w" sizes="(max-width:480px) 354px, (max-width:680px) 617px, (max-width:1024px) 450px, 650px">
+      <source type="image/webp" srcset="img/1-still-0200-sm.webp 900w, img/1-still-0200.webp 1035w" sizes="(max-width:480px) 354px, (max-width:680px) 617px, (max-width:1024px) 450px, 650px">
+      <img src="img/1-still-0200.webp" alt="Film still at 02:00 — text over a distorted interior" width="1035" height="582" loading="lazy" decoding="async" data-lb>
+    </picture>
+              <figcaption>FILM STILL / 02:00 / TEXT OVER A DISTORTED INTERIOR</figcaption>
+            </figure>
+            <p class="p">The submitted film uses written fragments, bodily shadows, abstract textures and disrupted spaces. The four stages remain a conceptual scaffold; the images are presented here as selected moments, without assigning the original script timings to the finished work.</p>
+          </div>
+        </div>
+        <p class="note" data-rv>Research basis: journal pp. 3-11 and 17-28. The original script and the finished film are distinct stages of development.</p>
       </div>
-      <div class="map">MOUTH → VOLUME / DENSITY</div>
-    </div>
-  </div>
 
-  <div class="footer">
-    <span>Tracking · Mapping · Real-time · Feedback</span>
-    <span>Ji Ke Han · DMA4 2324805</span>
-    <span class="pg">19 / 23</span>
+      <div class="blk">
+        <div class="blk-head" data-rv>
+          <p class="eyebrow">Project 01 / Film Language &amp; Creative Development</p>
+          <h2 class="h2">From Inner Pressure to Moving Image</h2>
+          <p class="lead">The research begins with creative anxiety and the feeling that a task is never finished. In the film, text, bodily shadows and image disruption translate this internal pressure into a visual experience of conflict and unstable self-perception.</p>
+        </div>
+        <div class="cols cols-3">
+          <div class="card" data-rv>
+            <figure class="fig">
+              <picture>
+      <source type="image/avif" srcset="img/1-still-0018.avif">
+      <img src="img/1-still-0018.webp" alt="Film still at 00:18" width="652" height="367" loading="lazy" decoding="async" data-lb>
+    </picture>
+              <figcaption>FIG. 4.1 / FILM STILL / 00:18</figcaption>
+            </figure>
+            <p class="n">01</p>
+            <p class="t">Conflicting Inner Voices</p>
+            <p class="p">The phrases “Maybe it is also a part of me” and “I can't stand it for another minute” occupy the same image. Their contradiction connects the journal's experience of self-pressure with a tension between rejecting obsession and recognising it as part of the self.</p>
+            <p class="tail">High-contrast colour and on-screen text.</p>
+          </div>
+          <div class="card" data-rv data-rv-d="1">
+            <figure class="fig">
+              <picture>
+      <source type="image/avif" srcset="img/1-still-0313.avif">
+      <img src="img/1-still-0313.webp" alt="Film still at 03:13" width="651" height="366" loading="lazy" decoding="async" data-lb>
+    </picture>
+              <figcaption>FIG. 4.2 / FILM STILL / 03:13</figcaption>
+            </figure>
+            <p class="n">02</p>
+            <p class="t">The Body as a Trace</p>
+            <p class="p">A head-and-hand shadow falls across a textured surface. The body appears through its outline rather than a clear portrait. This indirect image connects the journal's concern with self-observation to a visible trace of presence, leaving the self partly obscured.</p>
+            <p class="tail">Bodily shadow on a textured surface.</p>
+          </div>
+          <div class="card" data-rv data-rv-d="2">
+            <figure class="fig">
+              <picture>
+      <source type="image/avif" srcset="img/1-still-0348.avif">
+      <img src="img/1-still-0348.webp" alt="Film still at 03:48" width="651" height="366" loading="lazy" decoding="async" data-lb>
+    </picture>
+              <figcaption>FIG. 4.3 / FILM STILL / 03:48</figcaption>
+            </figure>
+            <p class="n">03</p>
+            <p class="t">An Unstable Image</p>
+            <p class="p">Black-and-white forms are stretched into horizontal bands and interrupted by bright gaps. This fragmentation gives visual form to the journal's theme of disintegration: the image becomes difficult to hold together, making instability part of the viewing experience.</p>
+            <p class="tail">Horizontal tearing and loss of visual coherence.</p>
+          </div>
+        </div>
+        <div class="band" data-rv>
+          <span class="b1">Creative Translation</span>
+          <span class="b2">Personal Experience &nbsp;&gt;&nbsp; Visual Metaphor &nbsp;&gt;&nbsp; Film Experiment &nbsp;&gt;&nbsp; Reflection</span>
+        </div>
+      </div>
+
+      <div class="blk">
+        <div class="blk-head" data-rv>
+          <p class="eyebrow">Project 01 / Image Studies</p>
+          <h2 class="h2">Colour, Surface and Space</h2>
+          <p class="lead">Across the film, recognisable traces coexist with abstract interference. Contrasts in colour and surface move between bodily presence and visual uncertainty, developing the journal's concern with the persistence of inner pressure.</p>
+        </div>
+        <div class="cols cols-4">
+          <figure class="fig" data-rv>
+            <picture>
+      <source type="image/avif" srcset="img/1-still-0018.avif">
+      <img src="img/1-still-0018.webp" alt="Film still at 00:18" width="652" height="367" loading="lazy" decoding="async" data-lb>
+    </picture>
+            <figcaption>00:18 / SATURATED COLOUR</figcaption>
+          </figure>
+          <figure class="fig" data-rv data-rv-d="1">
+            <picture>
+      <source type="image/avif" srcset="img/1-still-0313.avif">
+      <img src="img/1-still-0313.webp" alt="Film still at 03:13" width="651" height="366" loading="lazy" decoding="async" data-lb>
+    </picture>
+            <figcaption>03:13 / MUTED BODY TRACE</figcaption>
+          </figure>
+          <figure class="fig" data-rv data-rv-d="2">
+            <picture>
+      <source type="image/avif" srcset="img/1-still-0052.avif">
+      <img src="img/1-still-0052.webp" alt="Film still at 00:52" width="640" height="360" loading="lazy" decoding="async" data-lb>
+    </picture>
+            <figcaption>00:52 / ABSTRACT FILAMENTS</figcaption>
+          </figure>
+          <figure class="fig" data-rv data-rv-d="3">
+            <picture>
+      <source type="image/avif" srcset="img/1-still-0120.avif">
+      <img src="img/1-still-0120.webp" alt="Film still at 01:20" width="640" height="360" loading="lazy" decoding="async" data-lb>
+    </picture>
+            <figcaption>01:20 / REFLECTIVE TEXTURE</figcaption>
+          </figure>
+        </div>
+        <div class="cols cols-2">
+          <div class="card" data-rv>
+            <p class="n">01 / Colour as Pressure</p>
+            <p class="p">Intense blue and magenta flatten the first image into stark divisions. The shadow sequence uses softer, desaturated colour and a recognisable hand. This contrast lets intensity vary rather than fixing every psychological state to red, white or black.</p>
+          </div>
+          <div class="card" data-rv data-rv-d="1">
+            <p class="n">02 / Surface as Metaphor</p>
+            <p class="p">A pale, filament-like form and a granular reflective surface share an unstable, fragmentary appearance. Read alongside the journal's imagery of dust, spores and erosion, these textures offer material analogies for thoughts that spread and resist a fixed shape.</p>
+          </div>
+        </div>
+        <p class="note" data-rv>The journal's particle metaphor develops into a wider vocabulary of unstable surfaces, fragmented forms and bodily traces.</p>
+      </div>
+
+      <div class="blk">
+        <div class="blk-head" data-rv>
+          <p class="eyebrow">Project 01 / Outcome &amp; Reflection</p>
+          <h2 class="h2">Making Inner Pressure Visible</h2>
+        </div>
+        <div class="cols cols-asym">
+          <figure class="fig" data-rv>
+            <picture>
+      <source type="image/avif" srcset="img/1-still-0533-sm.avif 900w, img/1-still-0533.avif 1168w" sizes="(max-width:480px) 354px, (max-width:680px) 617px, (max-width:1024px) 517px, 748px">
+      <source type="image/webp" srcset="img/1-still-0533-sm.webp 900w, img/1-still-0533.webp 1168w" sizes="(max-width:480px) 354px, (max-width:680px) 617px, (max-width:1024px) 517px, 748px">
+      <img src="img/1-still-0533.webp" alt="Film still at 05:33 — a softened, partly obscured form" width="1168" height="657" loading="lazy" decoding="async" data-lb>
+    </picture>
+            <figcaption>FILM STILL / 05:33 / A SOFTENED, PARTLY OBSCURED FORM</figcaption>
+          </figure>
+          <div class="blk" data-rv data-rv-d="1">
+            <p class="lbl">Work Information</p>
+            <div class="kv">
+              <div><span class="k">Title</span><span class="v">The Loop of Obsession</span></div>
+              <div><span class="k">Format</span><span class="v">Experimental moving image</span></div>
+              <div><span class="k">Video file</span><span class="v">1920 x 1080 / 30 fps</span></div>
+              <div><span class="k">File duration</span><span class="v">07:19.69 (approximately 7 min 20 sec)</span></div>
+              <div><span class="k">Author</span><span class="v">Ji Ke Han</span></div>
+            </div>
+            <p class="p">The supplied video is the primary record of the work. The stills in this case study are extracted from that file and labelled with their source times.</p>
+          </div>
+        </div>
+        <div class="cols cols-2">
+          <div class="card" data-rv>
+            <p class="n">Reflection</p>
+            <p class="p">The clearest connection between research and image lies in the tension between recognition and disruption: text makes inner conflict readable, while shadows and broken surfaces keep the self uncertain. The film gives the research a sensory form without needing to illustrate every action in the early script.</p>
+          </div>
+          <div class="card" data-rv data-rv-d="1">
+            <p class="n">Further Development</p>
+            <p class="p">A further edit could give viewers more time to recognise bodily traces between intense effects, and test whether each text fragment adds meaning or explains too much. Audience feedback would help assess whether the intended pressure is communicated.</p>
+          </div>
+        </div>
+        <p class="note" data-rv>Research informed by personal experience and the journal's discussion of internalised discipline. The central question remains whether the impulse to keep working supports the self or begins to control it.</p>
+      </div>
+
+      <p class="lbl" data-rv>JI KE HAN &nbsp;·&nbsp; DMA4 / 2324805 / EXPERIMENTAL MEDIA &nbsp;·&nbsp; MOVING IMAGE / GENERATIVE VISUALS / SOUND</p>
+
+    </div>
   </div>
 </section>
 
-<!-- ==================== PAGE 19 / SOUND CONTEXTUALIZATION ==================== -->
-<section class="page pj4 p20">
-  <div class="head" style="position:absolute; left:14mm; top:14mm; right:14mm;">
-    <div class="kicker">Project 04 &nbsp;/&nbsp; Sound Contextualization</div>
-    <h2>Listening to Emotion</h2>
+<!-- ============================ WORK 02 ============================ -->
+<section id="work-02" class="work" data-zone="work-02">
+  <div class="wrap">
+
+    <header class="work-head">
+      <div>
+        <p class="work-no" data-rv>Interactive Installation · Project 02</p>
+        <h1 class="work-title" data-rv data-rv-d="1">Echoes<br>of Fossils</h1>
+        <p class="work-tag eyebrow" data-rv data-rv-d="2">TouchDesigner · Body Motion · Deep Time</p>
+      </div>
+      <div class="work-meta" data-rv data-rv-d="2">
+        <p class="quote">“Will humans become extinct like dinosaurs?”</p>
+        <p class="lbl">— the question the whole work is built on.</p>
+      </div>
+    </header>
+
+    <figure class="fig work-plate" data-rv>
+      <picture>
+      <source type="image/avif" srcset="img/2-particle.avif">
+      <img src="img/2-particle.webp" alt="Echoes of Fossils — particle deposits" width="800" height="800" loading="lazy" decoding="async" data-lb data-cap="ECHOES OF FOSSILS — PARTICLE DEPOSITS">
+    </picture>
+      <figcaption>ECHOES OF FOSSILS — PARTICLE DEPOSITS</figcaption>
+    </figure>
+
+    <div class="work-body">
+
+      <div class="cols cols-asym">
+        <div class="blk" data-rv>
+          <p class="lbl">Motivation</p>
+          <p class="p">I started from an anxiety larger than one lifetime: contemporary people seek meaning in speed and output, yet on a geological scale (Deep Time), human civilisation may be no more than a thin layer of sediment. The work turns the audience's breath, movements and pauses into visible deposits — each visitor becomes the raw material of a “future fossil”.</p>
+        </div>
+        <div class="cols cols-3" data-rv data-rv-d="1" style="grid-column:1/-1">
+          <div class="card">
+            <p class="n">Ⅰ</p>
+            <p class="t">Human as Future Fossil</p>
+            <p class="p">Motion is captured and transformed into particle deposits — the audience is being “recorded by future geology”.</p>
+          </div>
+          <div class="card">
+            <p class="n">Ⅱ</p>
+            <p class="t">Time as Material Force</p>
+            <p class="p">Time is not an abstract pass but something layered, compressed and deformed — visible as texture and noise.</p>
+          </div>
+          <div class="card">
+            <p class="n">Ⅲ</p>
+            <p class="t">Meaning Disintegration</p>
+            <p class="p">Traces are fragile: covered, eroded, dissolved. The audience must assign meaning to disappearance themselves.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="blk">
+        <div class="blk-head" data-rv>
+          <p class="eyebrow">Project 02 / Background &amp; Artist Research</p>
+          <h2 class="h2">Reading Extinction through Nihilism</h2>
+        </div>
+        <div class="cols cols-2">
+          <div class="blk" data-rv>
+            <p class="lbl">Background Study — 2.1 Deep Time &amp; Nihilism</p>
+            <p class="p">Extending the time scale to millions of years, the research asks: what remains of human civilisation? Can technology offer a new way of “leaving traces”? The work visualises deep-time thinking — the body in the present is an instant, but a trace can last millions of years. The aggregation, fission and weathering of particles stand for the immense force of time; forms driven by breathing yet constantly vanishing imply the fragility of meaning.</p>
+            <p class="chain"><b>APPLIED →</b> &nbsp;Meaning is “not given but created”: the system dissolves every fixed image of the viewer and opens a space for self-assigned meaning.</p>
+            <figure class="fig">
+              <picture>
+      <source type="image/avif" srcset="img/2-spiral.avif">
+      <img src="img/2-spiral.webp" alt="Spiral form from Echoes of Fossils" width="592" height="524" loading="lazy" decoding="async" data-lb>
+    </picture>
+              <figcaption>FIG. — SPIRAL / ACCUMULATION</figcaption>
+            </figure>
+          </div>
+          <div class="blk" data-rv data-rv-d="1">
+            <p class="lbl">Artist Research — 3.1 Alexandra Daisy Ginsberg</p>
+            <p class="p">A life-sized northern white rhino wanders a white void, its form and sound switching constantly between pixelation and realism — a “digital resurrection” that questions the contradictory human desire to recreate life through technology.</p>
+            <p class="chain"><b>APPLIED →</b> &nbsp;Designing on the truth/falsehood boundary: particle textures switch between clear human form and fragmented, pixelated states — motion intensity deliberately lowers resolution, making “becoming fossilised” feel distorted.</p>
+            <figure class="fig">
+              <picture>
+      <source type="image/avif" srcset="img/2-substitute.avif">
+      <img src="img/2-substitute.webp" alt="Alexandra Daisy Ginsberg — The Substitute, 2019" width="657" height="486" loading="lazy" decoding="async" data-lb>
+    </picture>
+              <figcaption>ALEXANDRA DAISY GINSBERG — THE SUBSTITUTE, 2019</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="blk">
+        <div class="blk-head" data-rv>
+          <p class="eyebrow">Project 02 / Concept Development</p>
+          <h2 class="h2">Five Core Metaphors, One Stratigraphy</h2>
+        </div>
+        <div class="cols cols-4">
+          <div class="card" data-rv>
+            <p class="n">01</p>
+            <p class="t">The Sedimentation of Time</p>
+            <p class="p">Time as a material force: layered, compressed, deformed. Actions are never shown directly — they become texture, noise and particles slowly deposited in the visual system.</p>
+            <p class="chain">Existence → a layer in the strata</p>
+          </div>
+          <div class="card" data-rv data-rv-d="1">
+            <p class="n">02</p>
+            <p class="t">The Fossilization of the Trace</p>
+            <p class="p">Small movements are translated into abstract lines, then compressed, weathered and dissipated through the feedback structure.</p>
+            <p class="chain">Behaviour → Trace → Remnant → Fossil</p>
+          </div>
+          <div class="card" data-rv data-rv-d="2">
+            <p class="n">03</p>
+            <p class="t">Self-Definition</p>
+            <p class="p">Why do I leave traces? Is disappearance also valuable? The system gives no answers — stepping into the capture area already means “I am willing to be recorded”.</p>
+            <p class="chain">Existence itself is self-assigned</p>
+          </div>
+          <div class="card" data-rv data-rv-d="3">
+            <p class="n">04</p>
+            <p class="t">Dissolution of Meaning</p>
+            <p class="p">Fossils are “remnants of the absence of life”. The image granularises, distorts, loses resolution — traces are absorbed, covered and eroded by natural process.</p>
+            <p class="chain">Meaning is flattened &amp; folded, not kept</p>
+          </div>
+        </div>
+        <div class="cols cols-2">
+          <figure class="fig" data-rv>
+            <picture>
+      <source type="image/avif" srcset="img/2-hand-sm.avif 900w, img/2-hand.avif 1014w" sizes="(max-width:480px) 354px, (max-width:680px) 617px, (max-width:1024px) 450px, 650px">
+      <source type="image/webp" srcset="img/2-hand-sm.webp 900w, img/2-hand.webp 1014w" sizes="(max-width:480px) 354px, (max-width:680px) 617px, (max-width:1024px) 450px, 650px">
+      <img src="img/2-hand.webp" alt="A hand reaching into particles" width="1014" height="558" loading="lazy" decoding="async" data-lb>
+    </picture>
+            <figcaption>FIG. — HAND / PARTICLES</figcaption>
+          </figure>
+          <figure class="fig" data-rv data-rv-d="1">
+            <picture>
+      <source type="image/avif" srcset="img/2-skull.avif">
+      <img src="img/2-skull.webp" alt="Skull form from Echoes of Fossils" width="676" height="558" loading="lazy" decoding="async" data-lb>
+    </picture>
+            <figcaption>FIG. — SKULL / SEDIMENT</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="blk">
+        <div class="blk-head" data-rv>
+          <p class="eyebrow">Project 02 / Interaction Design &amp; TD System</p>
+          <h2 class="h2">Motion In, Strata Out</h2>
+        </div>
+        <ul class="flow" data-rv>
+          <li><p class="n">A</p><p class="t">Input Capture</p><p class="d">Depth camera / optical flow captures the silhouette, motion velocity and stop/motion state.</p></li>
+          <li><p class="n">B</p><p class="t">Image Pre-process</p><p class="d">Brightness, level, ramp and filtering; background subtraction and contour extraction.</p></li>
+          <li><p class="n">C</p><p class="t">Morphological Generation</p><p class="d">Noise / Ramp / Transform / Composite build the evolving texture of the body's outline.</p></li>
+          <li><p class="n">D</p><p class="t">Core Processing</p><p class="d">Feedback + Blur + Displace — time accumulates: deposition, disturbance, fossilisation.</p></li>
+          <li><p class="n">E</p><p class="t">Final Output</p><p class="d">Pixelation and final composite; echo / delay sound responds to the visual state.</p></li>
+        </ul>
+        <figure class="fig" data-rv>
+          <picture>
+      <source type="image/avif" srcset="img/2-td-net-sm.avif 900w, img/2-td-net.avif 1327w" sizes="(max-width:480px) 354px, (max-width:680px) 617px, (max-width:1024px) 930px, 1344px">
+      <source type="image/webp" srcset="img/2-td-net-sm.webp 900w, img/2-td-net.webp 1327w" sizes="(max-width:480px) 354px, (max-width:680px) 617px, (max-width:1024px) 930px, 1344px">
+      <img src="img/2-td-net.webp" alt="TouchDesigner network — Feedback / Noise / Displace / Composite" width="1327" height="831" loading="lazy" decoding="async" data-lb>
+    </picture>
+          <figcaption>FIG. — TOUCHDESIGNER NETWORK · FEEDBACK / NOISE / DISPLACE / COMPOSITE (PROJECT SCREENSHOT)</figcaption>
+        </figure>
+        <div class="cols cols-asym">
+          <div class="blk" data-rv>
+            <p class="lbl">Audience Behaviour — Three Layers</p>
+            <ul class="rows">
+              <li><span class="k">① Instinctive</span><span class="v">Approach the screen, swing arms, test whether the body is caught — searching for cause and effect.</span></li>
+              <li><span class="k">② Learning</span><span class="v">The feedback is delayed and sedimented; visitors slow down and use larger, continuous trajectories.</span></li>
+              <li><span class="k">③ Reflective</span><span class="v">Standing still to watch time accumulate; the interaction turns from entertainment to philosophy.</span></li>
+            </ul>
+          </div>
+          <div class="blk" data-rv data-rv-d="1">
+            <p class="quote">“Why does my action disappear?”</p>
+            <p class="quote" style="margin-top:.6em">“Will I become the background of others?”</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="blk">
+        <div class="blk-head" data-rv>
+          <p class="eyebrow">Project 02 / Summary &amp; Reflection</p>
+          <h2 class="h2">We Are Already Fossils in the Making</h2>
+          <p class="quote">“Even if we do eventually disappear, will the traces we leave behind still hold any significance?”</p>
+        </div>
+        <div class="cols cols-asym">
+          <figure class="fig" data-rv>
+            <picture>
+      <source type="image/avif" srcset="img/2-td-geo-sm.avif 900w, img/2-td-geo.avif 1524w" sizes="(max-width:480px) 354px, (max-width:680px) 617px, (max-width:1024px) 517px, 748px">
+      <source type="image/webp" srcset="img/2-td-geo-sm.webp 900w, img/2-td-geo.webp 1524w" sizes="(max-width:480px) 354px, (max-width:680px) 617px, (max-width:1024px) 517px, 748px">
+      <img src="img/2-td-geo.webp" alt="Final state — texture-driven instanced geometry" width="1524" height="965" loading="lazy" decoding="async" data-lb>
+    </picture>
+            <figcaption>FINAL STATE — TEXTURE-DRIVEN INSTANCED GEOMETRY, THE SILHOUETTE WEATHERED INTO SEDIMENT RELIEF; REALTIME RENDER, TOUCHDESIGNER.</figcaption>
+          </figure>
+          <div class="blk" data-rv data-rv-d="1">
+            <p class="lbl">Reflection</p>
+            <p class="p">The work turned “Nihilism &amp; Post-Nihilism” and civilisation on a geological scale into concrete visual language — noise- and feedback-driven textures, instance height (tz) and audio-driven echoes resembling geological sedimentation.</p>
+            <p class="lbl">Medium &amp; Technology</p>
+            <div class="kv">
+              <div><span class="k">Realtime visuals</span><span class="v">TouchDesigner TOPs</span></div>
+              <div><span class="k">Body tracking</span><span class="v">Depth cam · Optical flow</span></div>
+              <div><span class="k">Time evolution</span><span class="v">Feedback · Noise · Displace</span></div>
+              <div><span class="k">3D layer</span><span class="v">Instancing · PBR render</span></div>
+              <div><span class="k">Sound</span><span class="v">Echo / delay, audio-driven</span></div>
+            </div>
+            <p class="lbl">Next</p>
+            <p class="p">GLSL optimisation and GPU particles for finer weathering; Kinect / LiDAR for precise physical interaction; Arduino-driven physical output as a multimodal extension.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
   </div>
+</section>
 
-  <div class="body">
-    <p>The sound is conceived as an <b>immediate response of the body</b>. Facial movement, translated into data, enters the auditory experience — viewers re-perceive their own gestures through another sense.</p>
-    <p>The installation sets no fixed sound labels for “happy”, “sad” or “angry”. Instead it builds a sound environment continuously disturbed by facial action: pitch, intensity, frequency, texture and spatial quality keep shifting as brows, eyes and mouth move. A stable face keeps the field calm; growing expression stretches, compresses and reshapes it — sound as an <b>elastic space</b> sculpted by the body.</p>
-    <p>This is not imitation of emotion in sound, but sound as an <b>emotional context</b>: it never tells you what you are feeling — it lets you inhabit an acoustic environment generated by your own face.</p>
+<!-- ============================ WORK 03 ============================ -->
+<section id="work-03" class="work" data-zone="work-03">
+  <div class="wrap">
+
+    <header class="work-head">
+      <div>
+        <p class="work-no" data-rv>Project 03 / Interactive Installation</p>
+        <h1 class="work-title" data-rv data-rv-d="1">The Truth<br>of Delay</h1>
+        <p class="work-tag eyebrow" data-rv data-rv-d="2">TouchDesigner · Delayed Image · Self / Other</p>
+      </div>
+      <div class="work-meta" data-rv data-rv-d="2">
+        <p class="osd"><i></i>L 11:55:22 &nbsp; SYNC ERROR DETECTED — USER EXPERIENCING VISUAL DISCONNECTION</p>
+        <div class="kv">
+          <div><span class="k">Input</span><span class="v">Webcam · MediaPipe Face Mesh</span></div>
+          <div><span class="k">Signal path</span><span class="v">JS → Node.js / WebSocket → TouchDesigner</span></div>
+          <div><span class="k">Latency</span><span class="v">Deliberate 2s visual delay</span></div>
+        </div>
+      </div>
+    </header>
+
+    <figure class="fig work-plate" data-rv>
+      <picture>
+      <source type="image/avif" srcset="img/3-sync-error-sm.avif 900w, img/3-sync-error.avif 1289w" sizes="(max-width:480px) 354px, (max-width:680px) 617px, (max-width:1024px) 930px, 1344px">
+      <source type="image/webp" srcset="img/3-sync-error-sm.webp 900w, img/3-sync-error.webp 1289w" sizes="(max-width:480px) 354px, (max-width:680px) 617px, (max-width:1024px) 930px, 1344px">
+      <img src="img/3-sync-error.webp" alt="Sync error state — The Truth of Delay" width="1289" height="860" loading="lazy" decoding="async" data-lb data-cap="CAM_03 · THE TRUTH OF DELAY · SIGNAL MONITORED BY JI KE HAN · DMA4 2324805">
+    </picture>
+      <figcaption>CAM_03 · THE TRUTH OF DELAY · SIGNAL MONITORED BY JI KE HAN · DMA4 2324805</figcaption>
+    </figure>
+
+    <div class="work-body">
+
+      <div class="cols cols-asym">
+        <div class="blk" data-rv>
+          <p class="lbl">REC · DMA4 · Experimental Media · Project 03 · 2025</p>
+          <p class="lead">An interactive installation that inserts a two-second latency into live video feedback inside a social-media-like interface — breaking the assumed synchrony between action and image, and asking what happens to identity when the feedback loop becomes unreliable.</p>
+        </div>
+        <figure class="fig" data-rv data-rv-d="1">
+          <picture>
+      <source type="image/avif" srcset="img/3-debord.avif">
+      <img src="img/3-debord.webp" alt="Guy Debord — The Society of the Spectacle, 1967" width="258" height="376" loading="lazy" decoding="async" data-lb>
+    </picture>
+          <figcaption>GUY DEBORD — THE SOCIETY OF THE SPECTACLE, 1967</figcaption>
+        </figure>
+      </div>
+
+      <div class="blk">
+        <div class="blk-head" data-rv>
+          <p class="eyebrow">Project 03 / Research Questions &amp; Theory</p>
+          <h2 class="h2">Why Do We Trust the Screen More?</h2>
+        </div>
+        <div class="cols cols-2">
+          <div class="blk" data-rv>
+            <p class="p">Real-time media culture treats immediacy as natural and transparent. But synchrony is <em>technologically constructed and fragile</em>. The project interrupts this assumption with controlled latency, revealing that immediacy is a designed effect — and examining how delayed feedback reshapes self-awareness, behaviour and emotion.</p>
+            <div>
+              <p class="quote">“Everything that was directly lived has moved away into representation.”</p>
+              <p class="quote-src">Guy Debord — The Society of the Spectacle, 1967</p>
+            </div>
+            <p class="p">Identity becomes something performed, edited, filtered and displayed for spectatorship — social media intensifies the condition.</p>
+            <p class="chain"><b>TRANSLATED INTO →</b> &nbsp;Participants stand before a live camera while the screen shows a delayed version of themselves. As interaction continues, users prioritise the screen image over their body — performing for their own future image.</p>
+          </div>
+          <ul class="rows" data-rv data-rv-d="1">
+            <li><span class="k">Question 01</span><span class="v">The screen becomes a mirror that feels more believable than reality itself; individuals prioritise how they appear on screen over how they exist in space.</span></li>
+            <li><span class="k">Question 02</span><span class="v">Users begin predicting future images of themselves; natural movement transforms into controlled performance — the body adapts to satisfy the delayed screen.</span></li>
+            <li><span class="k">Question 03</span><span class="v">Online identity is constructed, filtered, optimised. The participant may start valuing the digital image more than real-time physical presence.</span></li>
+          </ul>
+        </div>
+        <div class="band" data-rv>
+          <span class="b1">SIGNAL ANALYSIS — 3 QUESTIONS</span>
+          <span class="b2">Spectacle &nbsp;·&nbsp; Delayed self-perception &nbsp;·&nbsp; Screen as behavioural control</span>
+        </div>
+      </div>
+
+      <div class="blk">
+        <div class="blk-head" data-rv>
+          <p class="eyebrow">Project 03 / Artist References</p>
+          <h2 class="h2">A Lineage of Mediated Selves</h2>
+        </div>
+        <ul class="ledger" data-rv>
+          <li>
+            <span class="y">1969→</span>
+            <div>
+              <p class="tx">Nam June Paik<span>Video feedback &amp; the electronic self</span></p>
+              <p class="p">Live camera systems, feedback loops and distorted broadcast signals let audiences observe themselves through technological mediation rather than direct experience.</p>
+              <p class="take"><b>TAKEN →</b> participants also experience themselves through a screen system — but the delayed screen adds tension between the body and its future image.</p>
+            </div>
+          </li>
+          <li>
+            <span class="y">2019</span>
+            <div>
+              <p class="tx">Alexandra Daisy Ginsberg — The Substitute<span>Digital resurrection · real vs. generated</span></p>
+              <p class="p">A northern white rhino flickers between pixelation and realism in a white void, questioning the human desire to recreate life through technology.</p>
+              <p class="take"><b>TAKEN →</b> designing on the truth/falsehood boundary — the mediated image deliberately flickers between authentic and synthetic states.</p>
+            </div>
+          </li>
+          <li>
+            <span class="y">REF</span>
+            <div>
+              <p class="tx">Video Feedback &amp; Media Theory<span>Time, delay, perception — acceleration compresses perception</span></p>
+              <p class="p">Immediacy is a form of control; delay exposes the infrastructural nature of vision. The project operationalises these ideas by making temporal distortion directly perceptible.</p>
+              <p class="take"><b>TAKEN →</b> latency is reframed as a critical aesthetic condition, not a technical flaw — destabilising the relation between action and self-image.</p>
+            </div>
+          </li>
+        </ul>
+        <div class="cols cols-3">
+          <figure class="fig" data-rv>
+            <picture>
+      <source type="image/avif" srcset="img/3-paik.avif">
+      <img src="img/3-paik.webp" alt="Nam June Paik — video feedback and the electronic self" width="435" height="303" loading="lazy" decoding="async" data-lb>
+    </picture>
+            <figcaption>NAM JUNE PAIK — VIDEO FEEDBACK &amp; THE ELECTRONIC SELF</figcaption>
+          </figure>
+          <figure class="fig" data-rv data-rv-d="1">
+            <picture>
+      <source type="image/avif" srcset="img/3-ref-rhino.avif">
+      <img src="img/3-ref-rhino.webp" alt="Alexandra Daisy Ginsberg — The Substitute" width="511" height="681" loading="lazy" decoding="async" data-lb>
+    </picture>
+            <figcaption>ALEXANDRA DAISY GINSBERG — THE SUBSTITUTE</figcaption>
+          </figure>
+          <figure class="fig" data-rv data-rv-d="2">
+            <picture>
+      <source type="image/avif" srcset="img/3-ref-feedback.avif">
+      <img src="img/3-ref-feedback.webp" alt="Video feedback reference" width="546" height="364" loading="lazy" decoding="async" data-lb>
+    </picture>
+            <figcaption>VIDEO FEEDBACK &amp; MEDIA THEORY — TIME, DELAY, PERCEPTION</figcaption>
+          </figure>
+        </div>
+        <div class="band" data-rv>
+          <span class="b1">ARCHIVE — 3 ENTRIES</span>
+          <span class="b2">Paik &nbsp;·&nbsp; Ginsberg &nbsp;·&nbsp; Debord — the body, the system, the mediated image</span>
+        </div>
+      </div>
+
+      <div class="blk">
+        <div class="blk-head" data-rv>
+          <p class="eyebrow">Project 03 / System Architecture &amp; Data</p>
+          <h2 class="h2">Three Layers of Delayed Truth</h2>
+        </div>
+        <div class="cols cols-asym">
+          <ul class="stack" data-rv>
+            <li><span class="lv">z-3</span><div><p class="b">Authoritative UI Layer — #debug-panel</p><p class="p">Technicolor data text on frosted glass: stability, smile, eye contact — the “algorithmic discipline panel” watching the viewer.</p></div></li>
+            <li><span class="lv">z-2</span><div><p class="b">Mirror Portrait Layer — #delayCanvas</p><p class="p">Physical mirror image with a 2-second delay. Core magic: mix-blend-mode: screen — particles dissolve and wrap around the body's edges.</p></div></li>
+            <li><span class="lv">z-1</span><div><p class="b">TouchDesigner Visual Curtain — #td-fixed-bg</p><p class="p">Base64 frames delivered at high speed via WebSocket in pure memory; the curtain answers forced smiles with mutations of colourful noise particles.</p></div></li>
+          </ul>
+          <div class="blk" data-rv data-rv-d="1">
+            <div class="card">
+              <p class="n">Signal path / behaviour → data</p>
+              <p class="t">Conformity Score</p>
+              <p class="map">SCORE = 0.4×STABILITY + 0.3×SMILE + 0.3×EYE_CONTACT</p>
+            </div>
+            <p class="note">Browser → Node.js / WebSocket → OSC → TouchDesigner</p>
+          </div>
+        </div>
+        <figure class="fig" data-rv>
+          <picture>
+      <source type="image/avif" srcset="img/3-state-ui-sm.avif 900w, img/3-state-ui.avif 1207w" sizes="(max-width:480px) 354px, (max-width:680px) 617px, (max-width:1024px) 930px, 1344px">
+      <source type="image/webp" srcset="img/3-state-ui-sm.webp 900w, img/3-state-ui.webp 1207w" sizes="(max-width:480px) 354px, (max-width:680px) 617px, (max-width:1024px) 930px, 1344px">
+      <img src="img/3-state-ui.webp" alt="Behavioural analysis engine interface" width="1207" height="805" loading="lazy" decoding="async" data-lb>
+    </picture>
+          <figcaption>FIG. — BEHAVIOURAL ANALYSIS ENGINE · STABILITY 98.2% · SMILE 0.0% · EYE CONTACT 99.2%</figcaption>
+        </figure>
+      </div>
+
+      <div class="blk">
+        <div class="blk-head" data-rv>
+          <p class="eyebrow">Project 03 / Behavioural Design &amp; Testing</p>
+          <h2 class="h2">From Attraction to Collapse</h2>
+        </div>
+        <ul class="flow" data-rv>
+          <li><span class="arr">→</span><p class="n">Stage 01</p><p class="t">Attraction</p><p class="d">Users meet an appealing interface and begin observing themselves.</p></li>
+          <li><span class="arr">→</span><p class="n">Stage 02</p><p class="t">Training</p><p class="d">The system rewards stability and smiling, encouraging behavioural adaptation.</p></li>
+          <li><span class="arr">→</span><p class="n">Stage 03</p><p class="t">Submission</p><p class="d">After holding high scores, users begin repeating approved behaviours.</p></li>
+          <li><span class="arr">→</span><p class="n">Stage 04</p><p class="t">Collapse</p><p class="d">Demands escalate until compliance becomes impossible — a Timer CHOP measures behavioural duration.</p></li>
+        </ul>
+        <div class="cols cols-3">
+          <figure class="fig" data-rv>
+            <picture>
+      <source type="image/avif" srcset="img/3-user-a.avif">
+      <img src="img/3-user-a.webp" alt="Subject A during testing" width="500" height="500" loading="lazy" decoding="async" data-lb>
+    </picture>
+            <figcaption>SUBJ-A</figcaption>
+          </figure>
+          <figure class="fig" data-rv data-rv-d="1">
+            <picture>
+      <source type="image/avif" srcset="img/3-user-b.avif">
+      <img src="img/3-user-b.webp" alt="Subject B during testing" width="500" height="500" loading="lazy" decoding="async" data-lb>
+    </picture>
+            <figcaption>SUBJ-B</figcaption>
+          </figure>
+          <figure class="fig" data-rv data-rv-d="2">
+            <picture>
+      <source type="image/avif" srcset="img/3-sync-error-sm.avif 900w, img/3-sync-error.avif 1289w" sizes="(max-width:480px) 354px, (max-width:680px) 617px, (max-width:1024px) 450px, 419px">
+      <source type="image/webp" srcset="img/3-sync-error-sm.webp 900w, img/3-sync-error.webp 1289w" sizes="(max-width:480px) 354px, (max-width:680px) 617px, (max-width:1024px) 450px, 419px">
+      <img src="img/3-sync-error.webp" alt="Sync error state" width="1289" height="860" loading="lazy" decoding="async" data-lb>
+    </picture>
+            <figcaption>SYNC-ERR</figcaption>
+          </figure>
+        </div>
+        <div class="blk" data-rv>
+          <p class="lbl">SUBJECT TEST — N=2 &nbsp;/&nbsp; User Testing — Findings</p>
+          <div class="cols cols-2">
+            <p class="p">Student A did not notice the delay at first; on discovering his smile triggered the vibration of TD visuals he kept experimenting — then began wondering whether he was seeing the present self or a past self. “The system responds to me in real time, but the image is not.”</p>
+            <p class="p">Student B found the concept interesting but couldn't immediately connect image vibrations to his own smile — with delay and feedback coexisting, causality is hard to read.</p>
+          </div>
+        </div>
+        <div class="band" data-rv>
+          <span class="b1">Lesson</span>
+          <span class="b2">More functions ≠ better. The audience must gradually build an understanding of the system — or they fixate on “what happened” instead of the issues the work raises.</span>
+        </div>
+        <p class="lbl" data-rv>State machine &nbsp;·&nbsp; Glitch punishment &nbsp;·&nbsp; Dream reward system</p>
+      </div>
+
+    </div>
   </div>
+</section>
 
-  <div class="cycle">
-    <span class="st a">I EXPRESS</span><span class="dot">·</span>
-    <span class="st">I HEAR</span><span class="dot">·</span>
-    <span class="st a">I RESPOND</span><span class="dot">·</span>
-    <span class="st">THE SOUND CHANGES</span>
-    <span class="lbl4">The feedback loop of participation</span>
+<!-- ============================ WORK 04 ============================ -->
+<section id="work-04" class="work" data-zone="work-04">
+  <div class="wrap">
+
+    <header class="work-head">
+      <div>
+        <p class="work-no" data-rv>Project 04 / Interactive Sound Installation</p>
+        <h1 class="work-title" data-rv data-rv-d="1">Emotion<br>Becomes Sound</h1>
+        <p class="work-cn" data-rv data-rv-d="2">情 绪 实 体 化</p>
+      </div>
+      <div class="work-meta" data-rv data-rv-d="2">
+        <p class="lead">An interactive sound installation in TouchDesigner. The camera reads the audience's eyebrows, eyes and mouth — tiny movements of the face become data, data becomes a sound field that listens back. Emotion is never labelled; it is simply <em>heard</em>.</p>
+        <div class="chips">
+          <span class="chip">TouchDesigner</span>
+          <span class="chip">MediaPipe · Face Tracking</span>
+          <span class="chip">Real-time Sound</span>
+          <span class="chip">Interactive Installation · 2025</span>
+        </div>
+      </div>
+    </header>
+
+    <figure class="fig work-plate" data-rv>
+      <picture>
+      <source type="image/avif" srcset="img/4-wave-hero-sm.avif 900w, img/4-wave-hero.avif 1670w" sizes="(max-width:480px) 354px, (max-width:680px) 617px, (max-width:1024px) 930px, 1344px">
+      <source type="image/webp" srcset="img/4-wave-hero-sm.webp 900w, img/4-wave-hero.webp 1670w" sizes="(max-width:480px) 354px, (max-width:680px) 617px, (max-width:1024px) 930px, 1344px">
+      <img src="img/4-wave-hero.webp" alt="Emotion Becomes Sound — sound field visual" width="1670" height="1080" loading="lazy" decoding="async" data-lb data-cap="EMOTION BECOMES SOUND — SOUND FIELD">
+    </picture>
+      <figcaption>EMOTION BECOMES SOUND — SOUND FIELD</figcaption>
+    </figure>
+
+    <div class="work-body">
+
+      <div class="blk">
+        <div class="blk-head" data-rv>
+          <p class="eyebrow">Project 04 / Concept</p>
+          <p class="statement">“Emotion itself is invisible, yet it leaves traces on the body — so the body can play the sound.”<span class="cn">Core idea — Emotion Materialised</span></p>
+        </div>
+        <div class="cols cols-3">
+          <div class="card" data-rv>
+            <p class="n">01</p>
+            <p class="t">The invisible, made audible</p>
+            <p class="p">Emotion is private, brief and hard to capture. But the tightening of brows, the opening and closing of eyes, the shift of mouth corners are tiny surfacings of inner states. The work reads these as dynamic inputs for sound.</p>
+          </div>
+          <div class="card" data-rv data-rv-d="1">
+            <p class="n">02</p>
+            <p class="t">No labels, only movement</p>
+            <p class="p">The installation never judges whether a viewer is “happy”, “sad” or “angry”. It attends to the change itself: different people, gestures and expressions simply produce different sound results.</p>
+          </div>
+          <div class="card" data-rv data-rv-d="2">
+            <p class="n">03</p>
+            <p class="t">Sound as the bridge</p>
+            <p class="p">Sound becomes the medium between inner emotion and outer space — the fleeting and private turned into a perceivable, shared sound field.</p>
+          </div>
+        </div>
+        <p class="note" data-rv>How to read this project: P1 concept (why) → P2 interaction (how the face controls sound) → P3 sound (what experience it finally produces).</p>
+      </div>
+
+      <div class="blk">
+        <div class="blk-head" data-rv>
+          <p class="eyebrow">Project 04 / Interaction &amp; System</p>
+          <h2 class="h2">From Expression to Sound</h2>
+        </div>
+        <ul class="flow" data-rv>
+          <li><span class="arr">→</span><p class="t">Facial Expression</p><p class="cn">面部动作</p></li>
+          <li><span class="arr">→</span><p class="t">Face Tracking</p><p class="cn">关键点追踪</p></li>
+          <li><span class="arr">→</span><p class="t">Data Mapping</p><p class="cn">Normalize · Remap · Smooth</p></li>
+          <li><span class="arr">→</span><p class="t">Sound Parameters</p><p class="cn">声音参数</p></li>
+          <li><span class="arr">→</span><p class="t">Real-time Sound</p><p class="cn">实时声音</p></li>
+        </ul>
+        <p class="note" data-rv>Listening → adjusts expression — a closed loop</p>
+        <div class="cols cols-3">
+          <div class="card" data-rv>
+            <figure class="fig">
+              <picture>
+      <source type="image/avif" srcset="img/4-net-brow.avif">
+      <img src="img/4-net-brow.webp" alt="Eyebrow tracking network" width="780" height="504" loading="lazy" decoding="async" data-lb>
+    </picture>
+              <figcaption>CHANNEL 01 / EYEBROWS</figcaption>
+            </figure>
+            <p class="n">Channel 01</p>
+            <p class="p">Brow displacement maps to filtering and timbral brightness — a frown literally darkens the sound.</p>
+            <p class="map">EYEBROWS → FILTER / BRIGHTNESS</p>
+          </div>
+          <div class="card" data-rv data-rv-d="1">
+            <figure class="fig">
+              <picture>
+      <source type="image/avif" srcset="img/4-net-eye.avif">
+      <img src="img/4-net-eye.webp" alt="Eye tracking network" width="782" height="506" loading="lazy" decoding="async" data-lb>
+    </picture>
+              <figcaption>CHANNEL 02 / EYES</figcaption>
+            </figure>
+            <p class="n">Channel 02</p>
+            <p class="p">Eye opening maps to stereo position and spatial sense — the gaze steers where the sound lives.</p>
+            <p class="map">EYES → PANNING / SPACE</p>
+          </div>
+          <div class="card" data-rv data-rv-d="2">
+            <figure class="fig">
+              <picture>
+      <source type="image/avif" srcset="img/4-net-jaw.avif">
+      <img src="img/4-net-jaw.webp" alt="Jaw tracking network" width="782" height="506" loading="lazy" decoding="async" data-lb>
+    </picture>
+              <figcaption>CHANNEL 03 / MOUTH</figcaption>
+            </figure>
+            <p class="n">Channel 03</p>
+            <p class="p">Jaw opening maps to volume and density — the wider the mouth, the fuller the sound field.</p>
+            <p class="map">MOUTH → VOLUME / DENSITY</p>
+          </div>
+        </div>
+        <div class="band" data-rv>
+          <span class="b1">Tracking · Mapping · Real-time · Feedback</span>
+          <span class="b2">Emotion Becomes Sound &nbsp;·&nbsp; TouchDesigner &nbsp;·&nbsp; 2025</span>
+        </div>
+      </div>
+
+      <div class="blk">
+        <div class="blk-head" data-rv>
+          <p class="eyebrow">Project 04 / Sound Contextualization</p>
+          <h2 class="h2">Listening to Emotion</h2>
+        </div>
+        <div class="cols cols-asym">
+          <div class="blk" data-rv>
+            <p class="p">The sound is conceived as <em>an immediate response of the body</em>. Facial movement, translated into data, enters the auditory experience — viewers re-perceive their own gestures through another sense.</p>
+            <p class="p">The installation sets no fixed sound labels for “happy”, “sad” or “angry”. Instead it builds a sound environment continuously disturbed by facial action: pitch, intensity, frequency, texture and spatial quality keep shifting as brows, eyes and mouth move. A stable face keeps the field calm; growing expression stretches, compresses and reshapes it — sound as an elastic space sculpted by the body.</p>
+            <p class="p">This is not imitation of emotion in sound, but <em>sound as an emotional context</em>: it never tells you what you are feeling — it lets you inhabit an acoustic environment generated by your own face.</p>
+          </div>
+          <div class="blk" data-rv data-rv-d="1">
+            <figure class="fig">
+              <picture>
+      <source type="image/avif" srcset="img/4-wave-hero-sm.avif 900w, img/4-wave-hero.avif 1670w" sizes="(max-width:480px) 354px, (max-width:680px) 617px, (max-width:1024px) 382px, 553px">
+      <source type="image/webp" srcset="img/4-wave-hero-sm.webp 900w, img/4-wave-hero.webp 1670w" sizes="(max-width:480px) 354px, (max-width:680px) 617px, (max-width:1024px) 382px, 553px">
+      <img src="img/4-wave-hero.webp" alt="Sound field visual" width="1670" height="1080" loading="lazy" decoding="async" data-lb>
+    </picture>
+              <figcaption>SOUND FIELD / ELASTIC SPACE</figcaption>
+            </figure>
+            <div class="band">
+              <span class="b1">The feedback loop of participation</span>
+              <span class="b2">I EXPRESS · I HEAR · I RESPOND · THE SOUND CHANGES</span>
+            </div>
+          </div>
+        </div>
+        <div data-rv>
+          <p class="quote">The question is not “What does emotion sound like?” but “What happens when we can hear ourselves changing?”</p>
+        </div>
+      </div>
+
+    </div>
   </div>
+</section>
 
-  <div class="wave"><img src="assets/4-wave-hero.webp" alt="Red waveform over TouchDesigner network" loading="lazy" decoding="async"></div>
+<!-- ============================ WORK 05 ============================ -->
+<section id="work-05" class="work" data-zone="work-05">
+  <div class="wrap">
 
-  <div class="q">
-    The question is not <span class="no">“What does emotion sound like?”</span><br>
-    but <span class="yes">“What happens when we can hear ourselves changing?”</span>
-  </div>
+    <header class="work-head">
+      <div>
+        <p class="work-no" data-rv>Project 05 / Gesture-based Interactive Installation</p>
+        <h1 class="work-title" data-rv data-rv-d="1">Becoming<br>Cat</h1>
+        <p class="work-cn" data-rv data-rv-d="2">成 为 一 只 猫</p>
+      </div>
+      <div class="work-meta" data-rv data-rv-d="2">
+        <p class="lead">A gesture-based interactive installation for understanding feline communication. The audience mimics four feline body states with their own body — arms relaxed, hands raised, hands on chest, arms wide — and TouchDesigner answers each pose with the matching cat vocalisation: meow, chirp, growl or hiss.</p>
+        <p class="quote">Don't just hear the cat. Understand what it is trying to say.<span class="quote-src">Core statement</span></p>
+      </div>
+    </header>
 
-  <div class="footer">
-    <span>Emotion Becomes Sound · TouchDesigner · 2025</span>
-    <span>Ji Ke Han · DMA4 2324805</span>
-    <span class="pg">20 / 23</span>
+    <figure class="fig work-plate" data-rv>
+      <picture>
+      <source type="image/avif" srcset="img/5-pose-sm.avif 900w, img/5-pose.avif 1800w" sizes="(max-width:480px) 354px, (max-width:680px) 617px, (max-width:1024px) 930px, 1344px">
+      <source type="image/webp" srcset="img/5-pose-sm.webp 900w, img/5-pose.webp 1800w" sizes="(max-width:480px) 354px, (max-width:680px) 617px, (max-width:1024px) 930px, 1344px">
+      <img src="img/5-pose.webp" alt="Becoming Cat — interaction demonstration, body landmarks tracked in real time" width="1800" height="1163" loading="lazy" decoding="async" data-lb data-cap="FIG.01 — INTERACTION DEMONSTRATION · BODY LANDMARKS TRACKED IN REAL TIME">
+    </picture>
+      <figcaption>FIG.01 — INTERACTION DEMONSTRATION · BODY LANDMARKS TRACKED IN REAL TIME</figcaption>
+    </figure>
+
+    <div class="work-body">
+
+      <div class="blk">
+        <div class="blk-head" data-rv>
+          <p class="eyebrow">Project 05 / Behaviour Vocabulary</p>
+          <h2 class="h2">Four Gestures, Four Feline States</h2>
+        </div>
+        <div class="band" data-rv>
+          <span class="b1">Pipeline</span>
+          <span class="b2">HUMAN GESTURE → BODY DATA → GESTURE RECOGNITION → FELINE BEHAVIOUR → SOUND FEEDBACK</span>
+        </div>
+        <div class="cols cols-4">
+          <div class="card" data-rv>
+            <p class="n">01</p>
+            <p class="t">Arms relaxed · 双手自然垂下</p>
+            <p class="tail">Body Open, unthreatening</p>
+            <p class="p">A relaxed, open body with no obvious threat — the cat's calm, everyday register.</p>
+            <p class="map">♪ Short quiet meow</p>
+          </div>
+          <div class="card" data-rv data-rv-d="1">
+            <p class="n">02</p>
+            <p class="t">Raise both hands · 双手举起</p>
+            <p class="tail">Body Extended upward, active</p>
+            <p class="p">The outline reaches upward — active, attentive, approaching: the cat's curious, engaged state.</p>
+            <p class="map">♪ Happy cat chirp</p>
+          </div>
+          <div class="card" data-rv data-rv-d="2">
+            <p class="n">03</p>
+            <p class="t">Hands on chest · 双手放于胸前</p>
+            <p class="tail">Body Contracted to centre</p>
+            <p class="p">The body withdraws toward its centre — tense, uneasy, keeping distance.</p>
+            <p class="map">♪ Low warning growl</p>
+          </div>
+          <div class="card" data-rv data-rv-d="3">
+            <p class="n">04</p>
+            <p class="t">Arms wide · 双手张开</p>
+            <p class="tail">Body Inflated silhouette</p>
+            <p class="p">Arms spread wide, the body claims space — the cat inflating its outline to deter a threat.</p>
+            <p class="map">♪ Pre-attack hiss</p>
+          </div>
+        </div>
+        <p class="note" data-rv>Learning feline communication through the body</p>
+      </div>
+
+      <div class="blk">
+        <div class="blk-head" data-rv>
+          <p class="eyebrow">Project 05 / System &amp; Reflection</p>
+          <h2 class="h2">From Human Gesture to Feline Sound</h2>
+        </div>
+        <ul class="flow" data-rv>
+          <li><span class="arr">→</span><p class="n">01 / Camera</p><p class="t">Capture</p><p class="d">The participant's body enters the frame</p></li>
+          <li><span class="arr">→</span><p class="n">02 / Tracking</p><p class="t">Body Landmarks</p><p class="d">Shoulder · Elbow · Wrist · Chest</p></li>
+          <li><span class="arr">→</span><p class="n">03 / Detection</p><p class="t">Gesture Logic</p><p class="d">Position · Distance · Angle</p></li>
+          <li><span class="arr">→</span><p class="n">04 / TD Logic</p><p class="t">Compare · Select</p><p class="d">Trigger the matching state</p></li>
+          <li><span class="arr">→</span><p class="n">05 / Sound</p><p class="t">Feline Voice</p><p class="d">Meow · Chirp · Growl · Hiss</p></li>
+        </ul>
+        <div class="cols cols-asym">
+          <figure class="fig" data-rv>
+            <picture>
+      <source type="image/avif" srcset="img/5-td-net-sm.avif 900w, img/5-td-net.avif 1657w" sizes="(max-width:480px) 354px, (max-width:680px) 617px, (max-width:1024px) 517px, 748px">
+      <source type="image/webp" srcset="img/5-td-net-sm.webp 900w, img/5-td-net.webp 1657w" sizes="(max-width:480px) 354px, (max-width:680px) 617px, (max-width:1024px) 517px, 748px">
+      <img src="img/5-td-net.webp" alt="TouchDesigner networks analysing body conditions and triggering vocalisations" width="1657" height="1070" loading="lazy" decoding="async" data-lb>
+    </picture>
+            <figcaption>FIG.03 — SEPARATE NETWORKS ANALYSE BODY CONDITIONS AND TRIGGER THE MATCHING VOCALISATION</figcaption>
+          </figure>
+          <div class="blk" data-rv data-rv-d="1">
+            <p class="lbl">Why the body, not a button</p>
+            <p class="p">The system does not merely detect presence — it continuously reads the spatial relationships between body landmarks and classifies the body into behavioural states, creating a direct link between movement and sound.</p>
+            <p class="p">Cat vocalisations never appear alone: they come with posture, distance and tension. By role-playing the four states, the participant shifts from “a human observing an animal” to “embodying the animal's expression” — not translating cat language, but learning it with the body.</p>
+            <div class="chips">
+              <span class="chip">Feline Communication</span>
+              <span class="chip">Body Gesture</span>
+              <span class="chip">Interaction</span>
+              <span class="chip">Sound Feedback</span>
+              <span class="chip">Role Play</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
   </div>
 </section>
 
 
-<!-- ==================== PAGE 21 / PROJECT 05 COVER ==================== -->
-<section class="page pj5 p21">
-  <div class="shot">
-    <img src="assets/5-pose.webp" alt="Gesture tracking demonstration" loading="lazy" decoding="async">
-    <div class="cap5">Fig.01 — Interaction demonstration · body landmarks tracked in real time</div>
-  </div>
-  <div class="right">
-    <div class="kicker">DMA4 · Experimental Media · Project 05</div>
-    <h1>Becoming<br><em>Cat</em></h1>
-    <div class="cn5">成 为 一 只 猫</div>
-    <div class="sub5">
-      A gesture-based interactive installation for understanding feline communication.
-      The audience <b>mimics four feline body states with their own body</b> — arms relaxed,
-      hands raised, hands on chest, arms wide — and TouchDesigner answers each pose with the
-      matching cat vocalisation: meow, chirp, growl or hiss.
+<!-- ============================ ABOUT ============================ -->
+<section id="about" class="about" data-zone="about">
+  <div class="wrap">
+    <p class="eyebrow" data-rv>Profile</p>
+    <h2 class="h2" data-rv data-rv-d="1" style="margin-top:14px">Ji Ke Han <span style="color:var(--dim)">纪柯含</span></h2>
+
+    <div class="about-grid">
+      <div data-rv>
+        <p class="lbl">Education &amp; Background</p>
+        <ul class="about-list">
+          <li><span class="t">Xiamen University</span><span class="d">2023 – 2027</span></li>
+          <li><span class="t">Digital Media Art, B.A.</span><span class="d">Undergraduate</span></li>
+          <li><span class="t">Liaoning, China</span><span class="d">B. 2004</span></li>
+        </ul>
+      </div>
+      <div data-rv data-rv-d="1">
+        <p class="lbl">Skills</p>
+        <ul class="about-list">
+          <li><span class="t">TouchDesigner / MediaPipe</span><span class="d">Realtime · Tracking</span></li>
+          <li><span class="t">Audition / After Effects</span><span class="d">Sound · Motion</span></li>
+          <li><span class="t">Direction &amp; Editing</span><span class="d">Experimental film</span></li>
+        </ul>
+      </div>
     </div>
-    <div class="statement">
-      Don't just hear the cat.<br>Understand what it is trying to say.
-      <span>Core statement</span>
-    </div>
-    <div class="kw">
-      <span>Feline Communication</span><span>Body Gesture</span><span>Interaction</span><span>Sound Feedback</span><span>Role Play</span>
+
+    <div id="contact" style="margin-top:clamp(48px,7vw,96px)" data-rv>
+      <p class="lbl">Contact</p>
+      <p class="statement" style="margin-top:18px">Tel <a href="tel:18309825628" style="border-bottom:1px solid var(--hair)">183 0982 5628</a> &nbsp;·&nbsp; Email <a href="mailto:1125032658@qq.com" style="border-bottom:1px solid var(--hair)">1125032658@qq.com</a></p>
     </div>
   </div>
 </section>
 
-<!-- ==================== PAGE 22 / FOUR GESTURES, FOUR STATES ==================== -->
-<section class="page pj5 p22">
-  <div class="head" style="position:absolute; left:14mm; top:13mm; right:14mm;">
-    <div class="kicker">Project 05 &nbsp;/&nbsp; Behaviour Vocabulary</div>
-    <h2 style="font-size:26pt; font-weight:800; text-transform:uppercase; line-height:1; margin-top:2mm;">Four Gestures, Four Feline States</h2>
-  </div>
-  <div class="pawrow" style="position:absolute; right:14mm; top:16mm;">
-    <i class="big"></i><i></i><i></i><i></i><i></i>
-  </div>
+<footer class="foot wrap">
+  <span>Selected Works — Interactive &amp; Experimental Media</span>
+  <span>Ji Ke Han · DMA4 2324805</span>
+</footer>
 
-  <div class="flowline"><b>HUMAN GESTURE</b> → BODY DATA → GESTURE RECOGNITION → <b>FELINE BEHAVIOUR</b> → SOUND FEEDBACK</div>
+</main>
 
-  <div class="grid">
-    <div class="gs"><div class="no">01</div>
-      <div class="g">Arms relaxed · 双手自然垂下</div><h3>Calm / Neutral</h3>
-      <div class="state"><span class="lb">Body</span><span class="vl">Open, unthreatening</span></div>
-      <p>A relaxed, open body with no obvious threat — the cat's calm, everyday register.</p>
-      <div class="snd"><b>♪</b> Short quiet meow</div></div>
-    <div class="gs"><div class="no">02</div>
-      <div class="g">Raise both hands · 双手举起</div><h3>Curious / Engaged</h3>
-      <div class="state"><span class="lb">Body</span><span class="vl">Extended upward, active</span></div>
-      <p>The outline reaches upward — active, attentive, approaching: the cat's curious, engaged state.</p>
-      <div class="snd"><b>♪</b> Happy cat chirp</div></div>
-    <div class="gs"><div class="no">03</div>
-      <div class="g">Hands on chest · 双手放于胸前</div><h3>Alert / Defensive</h3>
-      <div class="state"><span class="lb">Body</span><span class="vl">Contracted to centre</span></div>
-      <p>The body withdraws toward its centre — tense, uneasy, keeping distance.</p>
-      <div class="snd"><b>♪</b> Low warning growl</div></div>
-    <div class="gs"><div class="no">04</div>
-      <div class="g">Arms wide · 双手张开</div><h3>Threat / Warning</h3>
-      <div class="state"><span class="lb">Body</span><span class="vl">Inflated silhouette</span></div>
-      <p>Arms spread wide, the body claims space — the cat inflating its outline to deter a threat.</p>
-      <div class="snd"><b>♪</b> Pre-attack hiss</div></div>
-  </div>
-
-  <div class="footer">
-    <span>Learning feline communication through the body</span>
-    <span>Ji Ke Han · DMA4 2324805</span>
-    <span class="pg">22 / 23</span>
-  </div>
-</section>
-
-<!-- ==================== PAGE 23 / SYSTEM & CONCLUSION ==================== -->
-<section class="page pj5 p23">
-  <div class="head" style="position:absolute; left:14mm; top:13mm; right:14mm;">
-    <div class="kicker">Project 05 &nbsp;/&nbsp; System &amp; Reflection</div>
-    <h2 style="font-size:26pt; font-weight:800; text-transform:uppercase; line-height:1; margin-top:2mm;">From Human Gesture to Feline Sound</h2>
-  </div>
-
-  <div class="pipe">
-    <div class="st"><div class="n">01 / Camera</div><div class="t">Capture</div><div class="d">The participant's body enters the frame</div></div>
-    <div class="arr">→</div>
-    <div class="st"><div class="n">02 / Tracking</div><div class="t">Body Landmarks</div><div class="d">Shoulder · Elbow · Wrist · Chest</div></div>
-    <div class="arr">→</div>
-    <div class="st"><div class="n">03 / Detection</div><div class="t">Gesture Logic</div><div class="d">Position · Distance · Angle</div></div>
-    <div class="arr">→</div>
-    <div class="st dark"><div class="n" style="color:#E8B07A">04 / TD Logic</div><div class="t">Compare · Select</div><div class="d">Trigger the matching state</div></div>
-    <div class="arr">→</div>
-    <div class="st dark"><div class="n" style="color:#E8B07A">05 / Sound</div><div class="t">Feline Voice</div><div class="d">Meow · Chirp · Growl · Hiss</div></div>
-  </div>
-
-  <div class="duo">
-    <div class="im"><img src="assets/5-td-net.webp" alt="TouchDesigner gesture networks" loading="lazy" decoding="async">
-      <div class="cap5">Fig.03 — separate networks analyse body conditions and trigger the matching vocalisation</div></div>
-    <div class="tx">
-      <div class="h">Why the body, not a button</div>
-      <p>The system does not merely detect presence — it <b>continuously reads the spatial relationships between body landmarks</b> and classifies the body into behavioural states, creating a direct link between movement and sound.</p>
-      <p>Cat vocalisations never appear alone: they come with posture, distance and tension. By <b>role-playing the four states</b>, the participant shifts from "a human observing an animal" to "embodying the animal's expression" — not translating cat language, but learning it with the body.</p>
-      <div class="final">The body becomes a tool for learning another species' language.<span>身体成为理解另一物种交流方式的工具。</span></div>
+<!-- ============================ LIGHTBOX ============================ -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Image viewer">
+  <div class="lb-stage"><img src="" alt=""></div>
+  <div class="lb-bar">
+    <p class="lb-cap"></p>
+    <div class="lb-ctrl">
+      <button class="lb-btn" type="button" data-lb-prev aria-label="Previous image">←</button>
+      <span class="lb-count">01 / 01</span>
+      <button class="lb-btn" type="button" data-lb-next aria-label="Next image">→</button>
+      <button class="lb-btn" type="button" data-lb-close>Close</button>
     </div>
   </div>
+</div>
 
-  <div class="footer">
-    <span>Becoming Cat · TouchDesigner · Pose Recognition · 2025</span>
-    <span>Ji Ke Han · DMA4 2324805</span>
-    <span class="pg">23 / 23</span>
-  </div>
-</section>
-
+<script src="js/app.js"></script>
 </body>
 </html>
